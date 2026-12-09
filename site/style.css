@@ -322,6 +322,11 @@ html.has-sheet { overflow: hidden; }
 .g-row.is-sized { justify-content: center; }
 .g-row.is-sized .g-item { flex: 0 0 var(--w); }
 .sheet-feed .g-item.is-outlined { border: 3px solid var(--ink); border-radius: 16px; background: var(--surface); }
+/* On a monitor every single creative in a series is about a third of the screen wide (user: ~35%). */
+@media (min-width: 1101px) {
+  .sheet-feed .g-row[data-n="1"] { justify-content: center; }
+  .sheet-feed .g-row[data-n="1"] .g-item { flex: 0 0 35vw; max-width: 100%; }
+}
 .sheet.swap .sheet-feed .g-row { animation: rowIn .7s var(--ease) both; animation-delay: var(--d, 0ms); }
 .sheet.swap .sheet-title { animation: rise .7s var(--ease) both; }
 
