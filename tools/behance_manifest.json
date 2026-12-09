@@ -1,0 +1,51 @@
+{
+  "daydream": {
+    "title": "DAYDREAM: Fantasy book festival",
+    "behance": "https://www.behance.net/gallery/259135135/FANTASY-BOOK-FESTIVAL-BRAND-IDENTITY-DESIGN",
+    "year": "2026", "label": "Brand identity", "cats": ["branding", "posters", "ads", "social", "merch"],
+    "desc": "DAYDREAM is a fantasy book festival where reading becomes an adventure. A book fair, author talks, cosplay and creative workshops transform a city park into a fairytale town. The logo is inspired by medieval signboards, like those above market stalls and festival entrances in fantasy worlds and our own.",
+    "items": ["img:1400_webp/0febc3259135135.6b09c171c5958.png", "vid:https://kinescope.io/embed/moEprKZvr5WAeJAW2pbrDW", "img:1400_webp/87768a259135135.6b09c171c7a82.png", "img:1400_webp/23e58f259135135.6b09c171c8f04.png", "img:1400_webp/8a2032259135135.6b09c171c9a44.png", "img:1400_webp/b45889259135135.6b09c171c7e9f.png", "img:1400_webp/23da12259135135.6b09c171c9489.png", "img:1400_webp/a74014259135135.6b09c171ca214.png", "img:1400_webp/5207e6259135135.6b09c171c6e6b.png", "img:1400_webp/67ff61259135135.6b09c171c6a34.png", "img:1400_webp/51a3fa259135135.6b09c171c823e.png", "img:1400_webp/70452e259135135.6b09c171c7300.png", "img:1400_webp/624f98259135135.6b09c171c7692.png", "img:1400_webp/139ba8259135135.6b09c171c9e3b.png", "img:1400_webp/a0b920259135135.6b09c171c85e6.png", "img:1400_webp/4817fb259135135.6b09c171c89d2.png", "img:1400_webp/1e106b259135135.6b09c171c5df2.png"]
+  },
+  "smalltalk": {
+    "title": "Smalltalk: Logo & brand identity",
+    "behance": "https://www.behance.net/gallery/253730695/Smalltalk-Logo-Brand-Identity",
+    "year": "2026", "label": "Brand identity", "cats": ["branding", "social", "ads", "merch"],
+    "desc": "Learning a language shouldn’t feel like a chore. SmallTalk is a language-learning app that makes learning feel simple, engaging and closer to real-life conversation. The identity is built around an expressive cloud character that celebrates progress with animations and emotions, on a bright but calm palette and a flexible system for the app and every digital touchpoint.",
+    "items": ["img:1400/c2fce1253730695.6a70da3aef542.gif", "img:1400_webp/ec6a60253730695.6a71b8eac8104.png", "row:max_1200_webp/9b4950253730695.6a70da3986b4f.png | max_1200_webp/d58dcc253730695.6a70da398657f.png", "vid:https://kinescope.io/embed/o8rXeBYffoB6ZBbmRA57zE", "row:max_1200_webp/a0015b253730695.6a711404b1a7c.png | max_1200_webp/0be23c253730695.6a711404b1490.png | max_1200_webp/51174a253730695.6a711404b1f89.png", "row:max_1200_webp/3e8e57253730695.6a71140530d61.png | max_1200_webp/c9d944253730695.6a711405310bf.png | max_1200_webp/6335d6253730695.6a711405309c7.png", "row:max_1200_webp/410d64253730695.6a70da39ddce6.png | max_1200_webp/15efd1253730695.6a70da39dd5b1.png", "img:1400_webp/c2de0e253730695.6a70da3af04a1.png", "row:max_1200_webp/58aa4b253730695.6a70da3a5afe0.png | max_1200_webp/e8743e253730695.6a70da3a5b6cb.png", "img:1400_webp/c9cb02253730695.6a70da3aef099.png", "img:1400/f555e4253730695.6a70da3aeff59.gif", "row:max_1200_webp/6e2a2d253730695.6a711405a90d0.png | max_1200_webp/2dcea1253730695.6a711405a8951.png"]
+  },
+  "yogapet": {
+    "title": "YogaPet: Logo & brand identity",
+    "behance": "https://www.behance.net/gallery/251869225/YogaPet-Logo-Brand-Identity",
+    "year": "2026", "label": "Brand identity & packaging", "cats": ["branding", "merch"],
+    "desc": "YogaPet is a premium freeze-dried cat food concept focused on balanced nutrition and pet well-being. It helps cats safely lose or gain weight and works as a complete diet or a food topper, with a premium identity that reflects care, quality and a healthy lifestyle.",
+    "items": ["img:1400_webp/df34a0251869225.6a417b1513b9e.png", "img:1400_webp/201d3e251869225.6a417b1514f9a.png", "img:1400_webp/41a414251869225.6a418f8b4d645.png", "img:1400_webp/d76fc2251869225.6a417b15147fe.png", "img:1400_webp/b13a30251869225.6a418f8b4ddc3.png", "img:1400_webp/68ca4b251869225.6a417b1514403.png", "img:1400_webp/866d39251869225.6a417b1514bb9.png", "img:1400_webp/7c50c3251869225.6a417b1513f89.png", "img:max_1200_webp/9dc443251869225.6a418f8b4cf4e.png"]
+  },
+  "vyshyvka": {
+    "title": "Vyshyvka: Ukrainian folk typeface & book",
+    "behance": "https://www.behance.net/gallery/242122879/Ukrainian-Folk-Typeface-Book-Design",
+    "year": "2026", "label": "Type & book design", "cats": ["posters", "branding"],
+    "desc": "An original display typeface based on Nadnipryanshchyna embroidery, combining the geometric modularity of folk ornament with a classic structure (prototype — Bodoni). A full uppercase Ukrainian alphabet, numerals and punctuation, applied to a book edition of Kotliarevskyi’s “Eneida”: title composition, cover, endpapers and pages.",
+    "items": ["img:1400_webp/66f5fc242122879.6966bb9dbe9a2.png", "img:1400_webp/8b8616242122879.696690ef3ba86.png", "img:1400_webp/b39565242122879.696690ef3c5ec.png", "img:1400_webp/152df2242122879.6966bb9dbf082.png"]
+  },
+  "puffy": {
+    "title": "Puffy Pizza: Package, logo & menu",
+    "behance": "https://www.behance.net/gallery/230205831/Puffy-Pizza-package-logo-menu-design",
+    "year": "2025", "label": "Packaging", "cats": ["merch", "branding"],
+    "desc": "Puffy Pizza is the original thick, square pizza with the feel of homemade baking straight from the oven. Its shape, thick crust and generous toppings make it easy to carry and filling — for kids, teens and adults who want a quick, affordable meal to take to school, work or a walk.",
+    "items": ["img:1400_webp/ff901c230205831.687299bf91439.png", "img:1400_webp/eb6510230205831.6930901b8f5ef.png", "img:1400_webp/24f4ab230205831.687299bf9071e.png", "img:1400_webp/661ea1230205831.687299bf91b3e.png", "img:1400_webp/b7ccdd230205831.687299bf90cd5.png", "img:1400_webp/b1115c230205831.687299bf901ab.png"]
+  },
+  "gex": {
+    "title": "GEX: Concept",
+    "behance": "https://www.behance.net/gallery/201282211/GEX-Concept",
+    "year": "2024", "label": "Brand concept", "cats": ["branding"],
+    "desc": "A brand concept for GEX: logo, motion and identity system.",
+    "items": ["img:1400_webp/b85ecb201282211.6671c1ad017ee.png", "img:1400/91a504201282211.6672f4e874070.gif", "img:1400_webp/905d86201282211.6671c1ad01df1.png", "img:1400_webp/b20b9f201282211.6671c1ad02ab7.png", "img:1400_webp/28abf0201282211.6671c1ad02347.png", "img:1400/353efd201282211.6671c1ad02fbe.gif"]
+  },
+  "askania": {
+    "title": "Askania Nova: Rebranding",
+    "behance": "https://www.behance.net/gallery/190417513/Askania-Nova-Rebranding",
+    "year": "2024", "label": "Rebranding", "cats": ["branding"],
+    "desc": "A rebranding concept for Askania-Nova, the biosphere reserve in southern Ukraine.",
+    "items": ["img:1400_webp/3390b5190417513.65ba7bcbb04c4.png", "img:1400_webp/cf2e54190417513.65ba7bcbb23d9.png", "img:1400_webp/f59fc3190417513.65ba7bcbac6c1.png", "img:1400_webp/fca2d8190417513.65ba7bcbae4fd.png", "img:1400_webp/61443d190417513.65ba7bcbb14e9.png", "img:1400_webp/721a61190417513.65ba7bcbaf53b.png", "img:1400_webp/f4a99c190417513.65ba7bcbad719.png", "img:1400_webp/409b7f190417513.65ba7bcbaa3fc.png", "img:1400_webp/ba6f2e190417513.65ba7bcbab492.png"]
+  }
+}

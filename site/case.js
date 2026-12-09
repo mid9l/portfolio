@@ -1,0 +1,170 @@
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const CASES = window.CASES || [], SIZES = window.IMG_SIZES || {};
+  const prefs = window.prefs || { t: k => k, lang: 'en', apply() {} };
+  const t = k => prefs.t(k);
+
+  /* ---------- toast, clock, copy ---------- */
+  const toastEl = $('#toast');
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 1800);
+  }
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Kyiv', hour: 'numeric', minute: '2-digit' });
+  const tick = () => { $('#clock').textContent = fmt.format(new Date()); };
+  tick(); setInterval(tick, 15000);
+  $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    btn.textContent = t('copied'); btn.classList.add('is-done');
+    toast(t('toast.copied'));
+    setTimeout(() => { btn.textContent = t('copy'); btn.classList.remove('is-done'); }, 1600);
+  }));
+
+  /* ---------- which case ---------- */
+  const slug = new URLSearchParams(location.search).get('p');
+  let idx = CASES.findIndex(c => c.slug === slug);
+  if (idx < 0) idx = 0;
+  const c = CASES[idx];
+  const next = CASES[(idx + 1) % CASES.length];
+
+  document.title = `${c.title} — Vladyslav Yevmenenko`;
+  $('#caseYear').textContent = c.year;
+  $('#caseTitle').textContent = c.title;
+  $('#caseLabel').textContent = c.label;
+  $('#caseDesc').textContent = c.desc;
+  $('#caseNext').href = `case.html?p=${next.slug}`;
+  $('#caseNextTitle').textContent = next.title;
+
+  /* ---------- gallery: the case's rows exactly as listed in works.js (and Figma / Behance) ---------- */
+  const gallery = $('#gallery');
+  const ratio = n => { const [w, h] = SIZES[n] || [1, 1]; return w / h; };
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const flat = items => items.flatMap(it => typeof it === 'string' ? [it] : Array.isArray(it) ? it : []);
+  // Each picture remembers its list (the case, or one ad series) and its place in it, for the viewer.
+  const fig = (n, list, i, label) => {
+    const [w, h] = SIZES[n] || [1200, 1200];
+    return `<button type="button" class="g-item" style="--r:${ratio(n).toFixed(3)}" data-list="${list}" data-k="${i}" aria-label="Open image ${i + 1}">
+      <img src="assets/work/${n}.webp" width="${w}" height="${h}" alt="${esc(label)}, image ${i + 1}" loading="${list === 'case' && i < 2 ? 'eager' : 'lazy'}" decoding="async"></button>`;
+  };
+  const rowHtml = (it, list, label, counter) => {
+    if (it && it.video) return `<div class="g-row g-video"><iframe src="${it.video}" title="${esc(label)} video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>`;
+    const row = Array.isArray(it) ? it : [it];
+    return `<div class="g-row" data-n="${row.length}">${row.map(n => fig(n, list, counter.k++, label)).join('')}</div>`;
+  };
+
+  // Ad / social series: a card on the page that opens the whole series in a sheet, like a project on 6g-studio.
+  const series = c.items.filter(it => it && it.series);
+  series.forEach(s => {
+    s.imgs = flat(s.items);
+    s.id = 's-' + s.series.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  });
+  const card = s => {
+    const pics = s.imgs.slice(0, 3);
+    return `<button type="button" class="s-card" data-series="${s.id}">
+      <span class="s-stack" aria-hidden="true">${pics.map((n, i) => `<img src="assets/work/${n}.webp" alt="" loading="lazy" style="--i:${i};--n:${pics.length}">`).join('')}</span>
+      <span class="s-info">
+        <span class="ui muted">${esc([s.client, s.kind].filter(Boolean).join(' · '))}</span>
+        <span class="s-title">${esc(s.series)}</span>
+        <span class="s-count">${s.imgs.length} creatives <span aria-hidden="true">→</span></span>
+      </span></button>`;
+  };
+
+  if (c.soon && !c.items.length) {
+    gallery.innerHTML = `<div class="g-soon"><div class="book" aria-hidden="true"><div class="page page-l"><span></span><span></span><span></span></div><div class="page page-r"><span class="ph-big"></span><i>coming soon</i></div></div><p class="pill pb-soon" data-i18n="soon">${t('soon')}</p></div>`;
+  } else {
+    // Neighbouring series share one grid of cards; everything else is a plain row.
+    const parts = [];
+    for (const it of c.items) {
+      const last = parts[parts.length - 1];
+      if (it && it.series) { if (last && last.cards) last.cards.push(it); else parts.push({ cards: [it] }); }
+      else parts.push({ item: it });
+    }
+    const counter = { k: 0 };
+    gallery.innerHTML = parts.map(p => p.cards
+      ? `<div class="s-grid" data-n="${p.cards.length}">${p.cards.map(card).join('')}</div>`
+      : rowHtml(p.item, 'case', c.title, counter)).join('');
+  }
+  const caseImgs = flat(c.items.filter(it => !(it && it.series)));
+  if (c.behance) $('#caseLinks').innerHTML = `<a class="pill case-behance" href="${c.behance}" target="_blank" rel="noopener" data-i18n="behance">${t('behance')}</a>`;
+
+  /* reveal rows as they enter */
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), { threshold: .12 });
+  $$('.g-row, .g-soon, .s-grid, .case-next').forEach(r => { r.setAttribute('data-reveal', ''); obs.observe(r); });
+
+  /* ---------- series sheet ---------- */
+  const sheet = $('#sheet');
+  let cur = -1;
+  function openSeries(i) {
+    const s = series[i];
+    cur = i;
+    $('#sheetTitle').textContent = s.series;
+    $('#sheetDesc').textContent = s.desc || '';
+    $('#sheetMeta').innerHTML = [['Client', s.client], ['Format', s.kind], ['Year', s.year || c.year], ['Creatives', s.imgs.length]]
+      .filter(([, v]) => v).map(([k, v]) => `<dt class="ui muted">${k}</dt><dd>${esc(v)}</dd>`).join('');
+    const counter = { k: 0 };
+    $('#sheetFeed').innerHTML = s.items.map(it => rowHtml(it, s.id, s.series, counter)).join('');
+    $$('#sheetFeed .g-row').forEach((r, j) => r.style.setProperty('--d', `${Math.min(j, 5) * 70}ms`));
+    $('#sheetNav').hidden = series.length < 2;
+    $('#sheetPanel').scrollTop = 0;
+    if (!sheet.open) { sheet.showModal(); document.documentElement.classList.add('has-sheet'); }
+    sheet.classList.remove('swap'); void sheet.offsetWidth; sheet.classList.add('swap');
+    history.replaceState(null, '', '#' + s.id);
+  }
+  sheet.addEventListener('close', () => {
+    document.documentElement.classList.remove('has-sheet');
+    history.replaceState(null, '', location.pathname + location.search);
+    const btn = series[cur] && $(`.s-card[data-series="${series[cur].id}"]`);
+    if (btn) btn.focus({ preventScroll: true });
+  });
+  $$('.s-card').forEach(b => b.addEventListener('click', () => openSeries(series.findIndex(s => s.id === b.dataset.series))));
+  $('#sheetClose').addEventListener('click', () => sheet.close());
+  $('#sheetPrev').addEventListener('click', () => openSeries((cur - 1 + series.length) % series.length));
+  $('#sheetNext').addEventListener('click', () => openSeries((cur + 1) % series.length));
+  sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+  const fromHash = series.findIndex(s => '#' + s.id === location.hash);
+  if (fromHash >= 0) openSeries(fromHash);
+
+  /* ---------- lightbox: the case rows, or the series that is open ---------- */
+  const lb = $('#lightbox'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
+  let list = [], label = '', k = 0;
+  function show() {
+    lbImg.src = `assets/work/${list[k]}.webp`;
+    lbImg.alt = `${label}, image ${k + 1}`;
+    lbCap.textContent = `${label} · ${k + 1} / ${list.length}`;
+  }
+  function step(d) {
+    k = (k + d + list.length) % list.length;
+    lb.classList.remove('swap'); void lb.offsetWidth; lb.classList.add('swap');
+    show();
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.g-item');
+    if (!b) return;
+    const s = series.find(x => x.id === b.dataset.list);
+    [list, label] = s ? [s.imgs, s.series] : [caseImgs, c.title];
+    k = +b.dataset.k; show(); lb.showModal();
+  });
+  $('.lb-close', lb).addEventListener('click', () => lb.close());
+  $('.lb-prev', lb).addEventListener('click', () => step(-1));
+  $('.lb-next', lb).addEventListener('click', () => step(1));
+  // A click anywhere but the picture or a button closes the viewer (a swipe is not a click).
+  let swipeX = null, swiped = false;
+  lb.addEventListener('click', e => { if (!swiped && !e.target.closest('img, button')) lb.close(); swiped = false; });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  lb.addEventListener('pointerdown', e => { swipeX = e.clientX; swiped = false; });
+  lb.addEventListener('pointerup', e => { if (swipeX !== null && Math.abs(e.clientX - swipeX) > 60) { swiped = true; step(e.clientX < swipeX ? 1 : -1); } swipeX = null; });
+
+  // Esc on the page (not in the viewer or a series) goes back to the list.
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.open && !sheet.open) location.href = 'index.html#work'; });
+  if (reduced) $$('[data-reveal]').forEach(r => r.classList.add('in'));
+})();

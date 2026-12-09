@@ -1,0 +1,46 @@
+{
+ "float1": {
+  "hash": "01d1e0334075bd5abe8f20a4f939986b82f8972e",
+  "file": "poster-red"
+ },
+ "float2": {
+  "hash": "4bcb3fb0eedc9eee3704b423994e7bffa1a2f3a5",
+  "file": "ptsr-1"
+ },
+ "float3": {
+  "hash": "71672a16bcd29c7535a6971c74d478c764fd1a4a",
+  "file": "bh-smalltalk-07"
+ },
+ "float4": {
+  "hash": "frame 136:6830 (composed in Figma, exported by hand)",
+  "file": "hero-black-friday"
+ },
+ "float5": {
+  "hash": "215a3b06050e5ae4839650fd3fc24bffd7975389",
+  "file": "tote"
+ },
+ "float6": {
+  "hash": "f5b9ba287e82f8d692ff23f6867cb935f5647524",
+  "file": "metro"
+ },
+ "float7": {
+  "hash": "06a51cfbc71685b29cfbfc71329230c9903d3734",
+  "file": "mebli-red-post"
+ },
+ "card1.img": {
+  "hash": "82c1114a1bec7da0ec16d09012e3f4a85f937f71",
+  "file": "home-card1-img-82c111"
+ },
+ "card2.img": {
+  "hash": "b9648ec8112a4877a036605d5d3b67961e3ab661",
+  "file": "mebli-post"
+ },
+ "card3.img": {
+  "hash": "86f76f0c1e15183bdf5bcb7bb1e2afd73fc1e858",
+  "file": "uvisni-post"
+ },
+ "card4.img": {
+  "hash": "c2bf3a7a805795652e8ad7efc7a319d64e7bed08",
+  "file": "mebli-interior"
+ }
+}
