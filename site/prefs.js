@@ -4,6 +4,14 @@
 // keyed by data-edit / data-i18n names.
 (() => {
   const root = document.documentElement;
+  root.classList.add('js'); // was an inline script; moved here so the security policy can forbid inline scripts
+
+  // Don't run inside someone else's frame (clickjacking): show nothing and take over the window.
+  if (window.top !== window.self) {
+    root.style.display = 'none';
+    try { window.top.location = window.self.location.href; } catch {}
+    return;
+  }
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
