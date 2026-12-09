@@ -318,6 +318,10 @@ html.has-sheet { overflow: hidden; }
 .sheet-nav .pill:hover { transform: translateY(-2px); }
 .sheet-feed { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; padding-bottom: 32px; }
 .sheet-feed .g-item { border-radius: 10px; }
+/* Creatives keep the width they have in the Figma series (centred), and the outlined ones get the black frame. */
+.g-row.is-sized { justify-content: center; }
+.g-row.is-sized .g-item { flex: 0 0 var(--w); }
+.sheet-feed .g-item.is-outlined { border: 3px solid var(--ink); border-radius: 16px; background: var(--surface); }
 .sheet.swap .sheet-feed .g-row { animation: rowIn .7s var(--ease) both; animation-delay: var(--d, 0ms); }
 .sheet.swap .sheet-title { animation: rise .7s var(--ease) both; }
 
@@ -447,6 +451,8 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .sheet-nav { order: 9; }
   .sheet-feed { gap: 8px; }
   .sheet-feed .g-row { gap: 8px; }
+  .g-row.is-sized .g-item { flex-basis: max(var(--w), 72%); } /* small creatives stay readable on a phone */
+  .sheet-feed .g-item.is-outlined { border-width: 2px; border-radius: 12px; }
   .row-meta .muted, .soon-pill { display: none; }
   .row-head:hover .row-title, .row.is-open .row-title { transform: none; }
   .row-desc { margin-left: 0; font-size: 16px; }
