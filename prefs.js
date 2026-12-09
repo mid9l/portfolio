@@ -12,8 +12,6 @@
     try { window.top.location = window.self.location.href; } catch (e) {}
     return;
   }
-  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
   // Light only: the theme switch is gone from the Figma design (dark tokens stay in style.css).
   root.dataset.theme = 'light';
@@ -51,7 +49,12 @@
     'f.ads': 'Ad material', 'f.branding': 'Branding', 'f.social': 'Social media', 'f.merch': 'Merch & packaging', 'f.photobook': 'Book', 'f.posters': 'Posters'
   };
 
-  let lang = get('lang') === 'uk' ? 'uk' : 'en';
+  // English is the primary language: every new visit starts in EN. A switch to UA holds while the tab is open
+  // (sessionStorage), so moving between pages keeps it, but it is not remembered for the next visit.
+  const sess = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+                 set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+  try { localStorage.removeItem('lang'); } catch (e) {} // forget the old permanent choice
+  let lang = sess.get('lang') === 'uk' ? 'uk' : 'en';
   // No ?? here: older tablet browsers (Chrome < 80) stop on it and the whole page stays empty.
   const first = (...v) => v.find(x => x !== undefined);
   const t = key => first(lang === 'uk' ? UA[key] : EN[key], EN[key], key);
@@ -83,7 +86,7 @@
 
   window.prefs = {
     t, pick, creatives, apply, get lang() { return lang; },
-    setLang(l) { lang = l; set('lang', l); apply(); }
+    setLang(l) { lang = l; sess.set('lang', l); apply(); }
   };
 
   // Taps and clicks hide the focus ring (phones drew it as a blue circle on the pill buttons); Tab brings it back.
