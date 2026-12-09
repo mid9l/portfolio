@@ -39,7 +39,7 @@
     'contact.sub': 'Я Влад, графічний дизайнер з України. Роблю айдентику, постери, соцмережі та дизайн для реклами в Meta/Google, яку оцінюють у кліках. Від першого ескізу до файлів, що йдуть у друк або в Ads Manager.',
     'copy': 'Копіювати', 'copied': 'Скопійовано!', 'toast.copied': 'Пошту скопійовано — до зв’язку', 'toast.soon': 'Посилання скоро буде',
     'toast.zero': 'Невагомість увімкнено', 'toast.gravity': 'Гравітація повернулась',
-    'soon': 'Скоро', 'back': 'Назад', 'next': 'Наступний кейс', 'foot.title': 'Маєте схожий проєкт?', 'behance': 'Дивитись на Behance ↗'
+    'soon': 'Скоро', 'back': 'Назад', 'next': 'Наступний кейс', 'behance': 'Дивитись на Behance ↗'
   };
   const EN = {
     'gravity.on': 'High gravity', 'gravity.off': 'Zero gravity', 'copy': 'Copy', 'copied': 'Copied!',
