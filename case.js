@@ -61,7 +61,7 @@
   /* ---------- gallery: the case's rows exactly as listed in works.js (and Figma / Behance) ---------- */
   const gallery = $('#gallery');
   const ratio = n => { const [w, h] = SIZES[n] || [1, 1]; return w / h; };
-  const esc = t => String(t ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const flat = items => items.flatMap(it => typeof it === 'string' ? [it] : Array.isArray(it) ? it : []);
   // Each picture remembers its list (the case, or one ad series) and its place in it, for the viewer.
   const fig = (n, list, i, label) => {
