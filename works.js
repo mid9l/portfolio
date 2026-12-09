@@ -17,6 +17,11 @@ window.CASES = [
     "label": "Print",
     "desc": "The spreads are being shot right now. The full case lands here soon.",
     "soon": true,
+    "ua": {
+      "title": "Фотокнига Anxiety",
+      "label": "Друк",
+      "desc": "Розвороти саме зараз знімаються. Повний кейс з’явиться тут найближчим часом."
+    },
     "items": []
   },
   {
@@ -32,6 +37,11 @@ window.CASES = [
     "label": "Brand identity",
     "desc": "DAYDREAM is a fantasy book festival where reading becomes an adventure. A book fair, author talks, cosplay and creative workshops transform a city park into a fairytale town. The logo is inspired by medieval signboards, like those above market stalls and festival entrances in fantasy worlds and our own.",
     "behance": "https://www.behance.net/gallery/259135135/FANTASY-BOOK-FESTIVAL-BRAND-IDENTITY-DESIGN",
+    "ua": {
+      "title": "DAYDREAM: фестиваль фентезі-книг",
+      "label": "Айдентика",
+      "desc": "DAYDREAM — фестиваль фентезі-книг, де читання стає пригодою. Книжковий ярмарок, зустрічі з авторами, косплей і творчі майстерні перетворюють міський парк на казкове містечко. Логотип натхненний середньовічними вивісками — такими, що висять над ринковими ятками й входами на фестивалі у фентезі-світах і в нашому."
+    },
     "items": [
       "daydream-fantasy-book-festival-136-6409",
       "daydream-fantasy-book-festival-136-6425",
@@ -58,6 +68,11 @@ window.CASES = [
     "year": "2026",
     "label": "Posters",
     "desc": "Social posters about post-traumatic stress, drawn in ASCII characters, with real helpline numbers.",
+    "ua": {
+      "title": "ПТСР: серія постерів",
+      "label": "Постери",
+      "desc": "Соціальні постери про посттравматичний стресовий розлад, намальовані ASCII-символами, зі справжніми номерами гарячих ліній."
+    },
     "items": [
       [
         "ptsr-1",
@@ -74,12 +89,22 @@ window.CASES = [
     "year": "2026",
     "label": "Ad creatives",
     "desc": "Instagram carousels about AI image prompts: hooks, steps and the result.",
+    "ua": {
+      "title": "Соцмережі",
+      "label": "Рекламні креативи",
+      "desc": "Каруселі для Instagram про промпти для AI-зображень: хук, кроки й результат."
+    },
     "items": [
       {
         "series": "AI prompts carousel",
         "client": "Dualio",
         "kind": "Instagram carousel",
         "desc": "Instagram carousel about AI image prompts: the hook, the steps and the result.",
+        "ua": {
+          "series": "Карусель про AI-промпти",
+          "desc": "Карусель для Instagram про промпти для AI-зображень: хук, кроки й результат.",
+          "kind": "Карусель для Instagram"
+        },
         "items": [
           [
             "social-ai-1",
@@ -101,12 +126,22 @@ window.CASES = [
     "year": "2026",
     "label": "Ad creatives",
     "desc": "Meta and Google creatives for e-commerce: Black Friday packs for MebliStock and Uvisni — posts, stories and site banners. Average CTR 3.5% across 33 creatives; the best one reached 6.1%.",
+    "ua": {
+      "title": "Реклама Google/Meta",
+      "label": "Рекламні креативи",
+      "desc": "Креативи для Meta і Google для e-commerce: пакети до Black Friday для MebliStock і Uvisni — пости, сторіс і банери для сайту. Середній CTR 3,5% на 33 креативах; найкращий сягнув 6,1%."
+    },
     "items": [
       {
         "series": "MebliStock",
         "client": "MebliStock",
         "kind": "Meta ads · Google display",
         "desc": "Pack: a feed post, a story and a site banner.",
+        "ua": {
+          "series": "MebliStock",
+          "desc": "Пакет: пост у стрічку, сторіс і банер для сайту.",
+          "kind": "Реклама Meta · Google Display"
+        },
         "items": [
           "google-meta-ads-187-1319",
           "google-meta-ads-187-1289",
@@ -125,6 +160,11 @@ window.CASES = [
         "client": "Uvisni",
         "kind": "Meta ads · Google display",
         "desc": "Pack: a feed post, a story and a site banner.",
+        "ua": {
+          "series": "Uvisni",
+          "desc": "Пакет: пост у стрічку, сторіс і банер для сайту.",
+          "kind": "Реклама Meta · Google Display"
+        },
         "items": [
           "uvisni-banner",
           "google-meta-ads-1",
@@ -146,6 +186,11 @@ window.CASES = [
     "year": "2026",
     "label": "Posters",
     "desc": "Key art for romance shorts: Under One Umbrella, Wrong Number, Her Favorite Song, My New Neighbor, Once in Tokyo.",
+    "ua": {
+      "title": "Кіноафіші",
+      "label": "Постери",
+      "desc": "Кі-арти для романтичних короткометражок: Under One Umbrella, Wrong Number, Her Favorite Song, My New Neighbor, Once in Tokyo."
+    },
     "items": [
       [
         "film-1",
@@ -171,6 +216,11 @@ window.CASES = [
     "label": "Brand identity",
     "desc": "Learning a language shouldn’t feel like a chore. SmallTalk is a language-learning app that makes learning feel simple, engaging and closer to real-life conversation. The identity is built around an expressive cloud character that celebrates progress with animations and emotions, on a bright but calm palette and a flexible system for the app and every digital touchpoint.",
     "behance": "https://www.behance.net/gallery/253730695/Smalltalk-Logo-Brand-Identity",
+    "ua": {
+      "title": "Smalltalk: логотип та айдентика",
+      "label": "Айдентика",
+      "desc": "Вивчення мови не має бути обов’язком. SmallTalk — застосунок для вивчення мов, з яким навчання стає простим, захопливим і ближчим до живої розмови. Айдентика побудована навколо виразного персонажа-хмаринки, що радіє прогресу анімаціями й емоціями, на яскравій, але спокійній палітрі та гнучкій системі для застосунку й усіх цифрових точок контакту."
+    },
     "items": [
       "bh-smalltalk-01",
       "bh-smalltalk-02",
@@ -218,6 +268,11 @@ window.CASES = [
     "label": "Brand identity & packaging",
     "desc": "YogaPet is a premium freeze-dried cat food concept focused on balanced nutrition and pet well-being. It helps cats safely lose or gain weight and works as a complete diet or a food topper, with a premium identity that reflects care, quality and a healthy lifestyle.",
     "behance": "https://www.behance.net/gallery/251869225/YogaPet-Logo-Brand-Identity",
+    "ua": {
+      "title": "YogaPet: логотип та айдентика",
+      "label": "Айдентика та пакування",
+      "desc": "YogaPet — концепт преміального сублімованого корму для котів, зосередженого на збалансованому харчуванні й добробуті тварини. Він допомагає котам безпечно схуднути або набрати вагу й підходить як повноцінний раціон або топер до корму, а преміальна айдентика передає турботу, якість і здоровий спосіб життя."
+    },
     "items": [
       "yogapet-logo-and-brand-identity-1",
       "yogapet-logo-and-brand-identity-136-6615",
@@ -240,6 +295,11 @@ window.CASES = [
     "label": "Type & book design",
     "desc": "An original display typeface based on Nadnipryanshchyna embroidery, combining the geometric modularity of folk ornament with a classic structure (prototype — Bodoni). A full uppercase Ukrainian alphabet, numerals and punctuation, applied to a book edition of Kotliarevskyi’s “Eneida”: title composition, cover, endpapers and pages.",
     "behance": "https://www.behance.net/gallery/242122879/Ukrainian-Folk-Typeface-Book-Design",
+    "ua": {
+      "title": "Вишивка: український народний шрифт і книга",
+      "label": "Шрифт і дизайн книги",
+      "desc": "Авторський акцидентний шрифт на основі надніпрянської вишивки, що поєднує геометричну модульність народного орнаменту з класичною структурою (прототип — Bodoni). Повна велика українська абетка, цифри й розділові знаки, застосовані у виданні «Енеїди» Котляревського: титульна композиція, обкладинка, форзаци й сторінки."
+    },
     "items": [
       "bh-vyshyvka-01",
       "bh-vyshyvka-02",
@@ -257,4 +317,4 @@ window.CASES.forEach(c => {
 });
 
 // Pixel sizes of every image, so rows reserve space before loading.
-window.IMG_SIZES = {"bh-smalltalk-01":[1000,563],"bh-smalltalk-02":[1400,279],"bh-smalltalk-03":[1200,800],"bh-smalltalk-04":[1200,800],"bh-smalltalk-05":[1080,1350],"bh-smalltalk-06":[1080,1350],"bh-smalltalk-07":[1080,1350],"bh-smalltalk-08":[1080,1350],"bh-smalltalk-09":[1080,1350],"bh-smalltalk-10":[1080,1350],"bh-smalltalk-11":[1200,1374],"bh-smalltalk-12":[1200,1373],"bh-smalltalk-13":[1400,788],"bh-smalltalk-14":[1067,1003],"bh-smalltalk-15":[1200,770],"bh-smalltalk-16":[1400,788],"bh-smalltalk-17":[1000,209],"bh-smalltalk-18":[1067,925],"bh-smalltalk-19":[1200,710],"bh-vyshyvka-01":[1400,704],"bh-vyshyvka-02":[1400,2103],"bh-vyshyvka-03":[1400,1401],"bh-vyshyvka-04":[1400,2092],"daydream-fantasy-book-festival-136-6409":[2000,1189],"daydream-fantasy-book-festival-136-6425":[2000,1000],"daydream-fantasy-book-festival-136-6439":[2000,1429],"daydream-fantasy-book-festival-136-6441":[2000,1452],"daydream-fantasy-book-festival-136-6443":[2000,1429],"daydream-fantasy-book-festival-136-6445":[2000,1315],"daydream-fantasy-book-festival-136-6447":[2000,306],"daydream-fantasy-book-festival-136-6449":[2000,1333],"daydream-fantasy-book-festival-136-6451":[2000,1250],"daydream-fantasy-book-festival-136-6453":[2000,1333],"daydream-fantasy-book-festival-136-6455":[2000,1189],"daydream-fantasy-book-festival-136-6457":[2000,1189],"daydream-fantasy-book-festival-136-6460":[2000,1209],"daydream-fantasy-book-festival-136-6590":[2000,1335],"daydream-fantasy-book-festival-136-6960":[2000,944],"film-1":[563,1000],"film-2":[563,1000],"film-4":[563,1000],"film-5":[563,1000],"film-posters-1":[1000,1777],"film-posters-2":[1000,1777],"google-meta-ads-1":[1244,652],"google-meta-ads-184-641":[1142,1142],"google-meta-ads-184-707":[1028,1826],"google-meta-ads-187-1289":[863,1078],"google-meta-ads-187-1319":[1078,1078],"google-meta-ads-187-1359":[1078,565],"google-meta-ads-187-1386":[971,1725],"google-meta-ads-187-1402":[1406,1406],"google-meta-ads-187-1431":[1125,1406],"google-meta-ads-187-1459":[1406,736],"google-meta-ads-187-1488":[1063,1063],"google-meta-ads-187-1600":[850,1063],"google-meta-ads-187-1656":[1063,556],"google-meta-ads-187-1711":[956,1700],"hero-black-friday":[546,683],"home-card1-img-82c111":[900,930],"mebli-banner":[1200,480],"mebli-interior":[720,900],"mebli-post":[900,900],"mebli-red-post":[900,900],"mebli-story":[563,1000],"metro":[900,600],"poster-red":[636,900],"ptsr-1":[1000,1415],"ptsr-2":[1000,1415],"ptsr-3":[1000,1415],"social-ai-1":[720,900],"social-ai-2":[720,900],"social-ai-3":[720,900],"social-ai-4":[720,900],"tote":[900,665],"uvisni-banner":[1200,480],"uvisni-post":[900,900],"yogapet-logo-and-brand-identity-1":[2000,1125],"yogapet-logo-and-brand-identity-136-6597":[2000,1068],"yogapet-logo-and-brand-identity-136-6615":[2000,754],"yogapet-logo-and-brand-identity-2":[2000,1125],"yogapet-logo-and-brand-identity-3":[2000,1126],"yogapet-logo-and-brand-identity-4":[2000,1126],"yogapet-logo-and-brand-identity-5":[2000,1892],"yogapet-logo-and-brand-identity-6":[2000,1126]};
+window.IMG_SIZES = {"bh-smalltalk-01":[1000,563],"bh-smalltalk-02":[1400,279],"bh-smalltalk-03":[1200,800],"bh-smalltalk-04":[1200,800],"bh-smalltalk-05":[1080,1350],"bh-smalltalk-06":[1080,1350],"bh-smalltalk-07":[1080,1350],"bh-smalltalk-08":[1080,1350],"bh-smalltalk-09":[1080,1350],"bh-smalltalk-10":[1080,1350],"bh-smalltalk-11":[1200,1374],"bh-smalltalk-12":[1200,1373],"bh-smalltalk-13":[1400,788],"bh-smalltalk-14":[1067,1003],"bh-smalltalk-15":[1200,770],"bh-smalltalk-16":[1400,788],"bh-smalltalk-17":[1000,209],"bh-smalltalk-18":[1067,925],"bh-smalltalk-19":[1200,710],"bh-vyshyvka-01":[1400,704],"bh-vyshyvka-02":[1400,2103],"bh-vyshyvka-03":[1400,1401],"bh-vyshyvka-04":[1400,2092],"daydream-fantasy-book-festival-136-6409":[2000,1189],"daydream-fantasy-book-festival-136-6425":[2000,1000],"daydream-fantasy-book-festival-136-6439":[2000,1429],"daydream-fantasy-book-festival-136-6441":[2000,1452],"daydream-fantasy-book-festival-136-6443":[2000,1429],"daydream-fantasy-book-festival-136-6445":[2000,1315],"daydream-fantasy-book-festival-136-6447":[2000,306],"daydream-fantasy-book-festival-136-6449":[2000,1333],"daydream-fantasy-book-festival-136-6451":[2000,1250],"daydream-fantasy-book-festival-136-6453":[2000,1333],"daydream-fantasy-book-festival-136-6455":[2000,1189],"daydream-fantasy-book-festival-136-6457":[2000,1189],"daydream-fantasy-book-festival-136-6460":[2000,1209],"daydream-fantasy-book-festival-136-6590":[2000,1335],"daydream-fantasy-book-festival-136-6960":[2000,944],"film-1":[563,1000],"film-2":[563,1000],"film-4":[563,1000],"film-5":[563,1000],"film-posters-1":[1000,1777],"film-posters-2":[1000,1777],"google-meta-ads-1":[1244,652],"google-meta-ads-184-641":[1142,1142],"google-meta-ads-184-707":[1028,1826],"google-meta-ads-187-1289":[863,1078],"google-meta-ads-187-1319":[1078,1078],"google-meta-ads-187-1359":[1078,565],"google-meta-ads-187-1386":[971,1725],"google-meta-ads-187-1402":[1406,1406],"google-meta-ads-187-1431":[1125,1406],"google-meta-ads-187-1459":[1406,736],"google-meta-ads-187-1488":[1063,1063],"google-meta-ads-187-1600":[850,1063],"google-meta-ads-187-1656":[1063,556],"google-meta-ads-187-1711":[956,1700],"hero-black-friday":[546,683],"mebli-banner":[1200,480],"mebli-post":[900,900],"mebli-red-post":[900,900],"mebli-story":[563,1000],"metro":[900,600],"poster-red":[636,900],"ptsr-1":[1000,1415],"ptsr-2":[1000,1415],"ptsr-3":[1000,1415],"social-ai-1":[720,900],"social-ai-2":[720,900],"social-ai-3":[720,900],"social-ai-4":[720,900],"tote":[900,665],"uvisni-banner":[1200,480],"yogapet-logo-and-brand-identity-1":[2000,1125],"yogapet-logo-and-brand-identity-136-6597":[2000,1068],"yogapet-logo-and-brand-identity-136-6615":[2000,754],"yogapet-logo-and-brand-identity-2":[2000,1125],"yogapet-logo-and-brand-identity-3":[2000,1126],"yogapet-logo-and-brand-identity-4":[2000,1126],"yogapet-logo-and-brand-identity-5":[2000,1892],"yogapet-logo-and-brand-identity-6":[2000,1126]};

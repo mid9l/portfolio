@@ -3,7 +3,8 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const CASES = window.CASES || [], SIZES = window.IMG_SIZES || {};
-  const prefs = window.prefs || { t: k => k, lang: 'en', apply() {} };
+  const prefs = window.prefs || { t: k => k, lang: 'en', apply() {}, pick: (o, f) => o[f], creatives: n => `${n} creatives` };
+  const pick = (o, f) => prefs.pick(o, f);
   const t = k => prefs.t(k);
 
   /* ---------- toast, clock, copy ---------- */
@@ -37,13 +38,17 @@
   const c = CASES[idx];
   const next = CASES[(idx + 1) % CASES.length];
 
-  document.title = `${c.title} — Vladyslav Yevmenenko`;
   $('#caseYear').textContent = c.year;
-  $('#caseTitle').textContent = c.title;
-  $('#caseLabel').textContent = c.label;
-  $('#caseDesc').textContent = c.desc;
   $('#caseNext').href = `case.html?p=${next.slug}`;
-  $('#caseNextTitle').textContent = next.title;
+  // Everything that has a Ukrainian version; runs again when the language changes.
+  function caseTexts() {
+    document.title = `${pick(c, 'title')} — Vladyslav Yevmenenko`;
+    $('#caseTitle').textContent = pick(c, 'title');
+    $('#caseLabel').textContent = pick(c, 'label');
+    $('#caseDesc').textContent = pick(c, 'desc');
+    $('#caseNextTitle').textContent = pick(next, 'title');
+  }
+  caseTexts();
 
   /* ---------- gallery: the case's rows exactly as listed in works.js (and Figma / Behance) ---------- */
   const gallery = $('#gallery');
@@ -53,11 +58,11 @@
   // Each picture remembers its list (the case, or one ad series) and its place in it, for the viewer.
   const fig = (n, list, i, label) => {
     const [w, h] = SIZES[n] || [1200, 1200];
-    return `<button type="button" class="g-item" style="--r:${ratio(n).toFixed(3)}" data-list="${list}" data-k="${i}" aria-label="Open image ${i + 1}">
-      <img src="assets/work/${n}.webp" width="${w}" height="${h}" alt="${esc(label)}, image ${i + 1}" loading="${list === 'case' && i < 2 ? 'eager' : 'lazy'}" decoding="async"></button>`;
+    return `<button type="button" class="g-item" style="--r:${ratio(n).toFixed(3)}" data-list="${list}" data-k="${i}" aria-label="${t('open.image')} ${i + 1}">
+      <img src="assets/work/${n}.webp" width="${w}" height="${h}" alt="${esc(label)}, ${t('image')} ${i + 1}" loading="${list === 'case' && i < 2 ? 'eager' : 'lazy'}" decoding="async"></button>`;
   };
   const rowHtml = (it, list, label, counter) => {
-    if (it && it.video) return `<div class="g-row g-video"><iframe src="${it.video}" title="${esc(label)} video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media"></iframe></div>`;
+    if (it && it.video) return `<div class="g-row g-video"><iframe src="${it.video}" title="${esc(label)} ${t('video')}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media"></iframe></div>`;
     const row = Array.isArray(it) ? it : [it];
     return `<div class="g-row" data-n="${row.length}">${row.map(n => fig(n, list, counter.k++, label)).join('')}</div>`;
   };
@@ -73,9 +78,9 @@
     return `<button type="button" class="s-card" data-series="${s.id}">
       <span class="s-stack" aria-hidden="true">${pics.map((n, i) => `<img src="assets/work/${n}.webp" alt="" loading="lazy" style="--i:${i};--n:${pics.length}">`).join('')}</span>
       <span class="s-info">
-        <span class="ui muted">${esc([s.client, s.kind].filter(Boolean).join(' · '))}</span>
-        <span class="s-title">${esc(s.series)}</span>
-        <span class="s-count">${s.imgs.length} creatives <span aria-hidden="true">→</span></span>
+        <span class="ui muted s-kind"></span>
+        <span class="s-title"></span>
+        <span class="s-count"><span class="s-n"></span> <span aria-hidden="true">→</span></span>
       </span></button>`;
   };
 
@@ -92,8 +97,15 @@
     const counter = { k: 0 };
     gallery.innerHTML = parts.map(p => p.cards
       ? `<div class="s-grid" data-n="${p.cards.length}">${p.cards.map(card).join('')}</div>`
-      : rowHtml(p.item, 'case', c.title, counter)).join('');
+      : rowHtml(p.item, 'case', pick(c, 'title'), counter)).join('');
   }
+  const cardTexts = () => series.forEach(s => {
+    const b = $(`.s-card[data-series="${s.id}"]`);
+    $('.s-kind', b).textContent = [s.client, pick(s, 'kind')].filter(Boolean).join(' · ');
+    $('.s-title', b).textContent = pick(s, 'series');
+    $('.s-n', b).textContent = prefs.creatives(s.imgs.length);
+  });
+  cardTexts();
   const caseImgs = flat(c.items.filter(it => !(it && it.series)));
   if (c.behance) $('#caseLinks').innerHTML = `<a class="pill case-behance" href="${c.behance}" target="_blank" rel="noopener" data-i18n="behance">${t('behance')}</a>`;
 
@@ -104,15 +116,19 @@
   /* ---------- series sheet ---------- */
   const sheet = $('#sheet');
   let cur = -1;
+  function sheetTexts() {
+    const s = series[cur];
+    $('#sheetTitle').textContent = pick(s, 'series');
+    $('#sheetDesc').textContent = pick(s, 'desc') || '';
+    $('#sheetMeta').innerHTML = [['meta.client', s.client], ['meta.format', pick(s, 'kind')], ['meta.year', s.year || c.year], ['meta.creatives', s.imgs.length]]
+      .filter(([, v]) => v).map(([k, v]) => `<dt class="ui muted">${t(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  }
   function openSeries(i) {
     const s = series[i];
     cur = i;
-    $('#sheetTitle').textContent = s.series;
-    $('#sheetDesc').textContent = s.desc || '';
-    $('#sheetMeta').innerHTML = [['Client', s.client], ['Format', s.kind], ['Year', s.year || c.year], ['Creatives', s.imgs.length]]
-      .filter(([, v]) => v).map(([k, v]) => `<dt class="ui muted">${k}</dt><dd>${esc(v)}</dd>`).join('');
+    sheetTexts();
     const counter = { k: 0 };
-    $('#sheetFeed').innerHTML = s.items.map(it => rowHtml(it, s.id, s.series, counter)).join('');
+    $('#sheetFeed').innerHTML = s.items.map(it => rowHtml(it, s.id, pick(s, 'series'), counter)).join('');
     $$('#sheetFeed .g-row').forEach((r, j) => r.style.setProperty('--d', `${Math.min(j, 5) * 70}ms`));
     $('#sheetNav').hidden = series.length < 2;
     $('#sheetPanel').scrollTop = 0;
@@ -139,7 +155,7 @@
   let list = [], label = '', k = 0;
   function show() {
     lbImg.src = `assets/work/${list[k]}.webp`;
-    lbImg.alt = `${label}, image ${k + 1}`;
+    lbImg.alt = `${label}, ${t('image')} ${k + 1}`;
     lbCap.textContent = `${label} · ${k + 1} / ${list.length}`;
   }
   function step(d) {
@@ -151,7 +167,7 @@
     const b = e.target.closest('.g-item');
     if (!b) return;
     const s = series.find(x => x.id === b.dataset.list);
-    [list, label] = s ? [s.imgs, s.series] : [caseImgs, c.title];
+    [list, label] = s ? [s.imgs, pick(s, 'series')] : [caseImgs, pick(c, 'title')];
     k = +b.dataset.k; show(); lb.showModal();
   });
   $('.lb-close', lb).addEventListener('click', () => lb.close());
@@ -163,6 +179,12 @@
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
   lb.addEventListener('pointerdown', e => { swipeX = e.clientX; swiped = false; });
   lb.addEventListener('pointerup', e => { if (swipeX !== null && Math.abs(e.clientX - swipeX) > 60) { swiped = true; step(e.clientX < swipeX ? 1 : -1); } swipeX = null; });
+
+  addEventListener('langchange', () => {
+    caseTexts(); cardTexts();
+    if (sheet.open) sheetTexts();
+    if (lb.open) show();
+  });
 
   // Esc on the page (not in the viewer or a series) goes back to the list.
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.open && !sheet.open) location.href = 'index.html#work'; });

@@ -2,7 +2,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const prefs = window.prefs || { t: k => k, lang: 'en', apply() {} };
+  const prefs = window.prefs || { t: k => k, lang: 'en', apply() {}, pick: (o, f) => o[f] };
   const t = k => prefs.t(k);
   if (prefs.lang === 'uk') prefs.apply(); // translate before the headline is split into words
 
@@ -82,12 +82,15 @@
     li.innerHTML = `
       <a class="row-head" href="case.html?p=${c.slug}">
         <span class="row-year ui">${c.year}</span>
-        <span class="row-title">${c.title}</span>
-        <span class="row-meta ui">${c.soon ? `<span class="soon-pill" data-i18n="soon">${t('soon')}</span>` : ''}<span class="muted">${c.label}</span><span class="row-arrow" aria-hidden="true">→</span></span>
+        <span class="row-title"></span>
+        <span class="row-meta ui">${c.soon ? `<span class="soon-pill" data-i18n="soon">${t('soon')}</span>` : ''}<span class="muted row-label"></span><span class="row-arrow" aria-hidden="true">→</span></span>
       </a>`;
     rowsEl.append(li);
-    return { c, li, head: $('.row-head', li) };
+    return { c, li, head: $('.row-head', li), title: $('.row-title', li), label: $('.row-label', li) };
   });
+
+  const rowTexts = () => cases.forEach(cs => { cs.title.textContent = prefs.pick(cs.c, 'title'); cs.label.textContent = prefs.pick(cs.c, 'label'); });
+  rowTexts();
 
   let currentFilter = 'all';
   const filterBtns = $$('[data-filter]');
@@ -202,6 +205,7 @@
   addEventListener('langchange', () => {
     splitHeadline();
     replay($('.hero-sub'));
+    rowTexts();
     labelGravity();
     $$('.soon-pill').forEach(el => { el.textContent = t('soon'); });
     if (currentFilter !== 'all') applyFilter(currentFilter);
