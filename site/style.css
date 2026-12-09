@@ -60,8 +60,10 @@ html.pointer :focus-visible { outline: none; }
 /* ---------- top bar ---------- */
 .topbar { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; gap: 24px; padding: 24px 32px; pointer-events: none; }
 .topbar > * { pointer-events: auto; }
-.logo { display: grid; place-items: center; height: 52px; padding: 0 16px; font-weight: 700; font-size: 20px; letter-spacing: -.02em; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
-.logo:hover { transform: translateY(-2px) rotate(-6deg); box-shadow: 0 6px 0 var(--ink); }
+/* Plain VY lettering, as in every Figma frame (no pill around it). */
+.logo.pill { background: none; border: 0; box-shadow: none; border-radius: 0; }
+.logo { display: grid; place-items: center; padding: 0; font-family: var(--ui); font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -.02em; transition: transform .25s var(--ease); }
+.logo:hover { transform: rotate(-6deg); }
 .clock { margin-right: auto; }
 .nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; }
 .nav a { position: relative; z-index: 1; padding: 8px 16px; border-radius: 999px; font-weight: 500; transition: color .3s var(--ease); }
@@ -113,6 +115,7 @@ html.pointer :focus-visible { outline: none; }
 
 .hero-note { position: absolute; z-index: 4; left: 21.8%; top: 37.9%; width: 344px; color: var(--blue); font-family: var(--hand); font-size: 24px; line-height: .95; transform: rotate(-9.3deg); pointer-events: none; }
 .note-arrow { position: absolute; z-index: 4; left: 36.3%; top: 49.8%; color: var(--blue); pointer-events: none; }
+.note-arrow-phone { display: none; }
 .note-arrow .draw { stroke-dasharray: 160; stroke-dashoffset: 160; animation: draw 1s var(--ease) 1.5s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .bubble { position: absolute; z-index: 5; left: 57.6%; top: 52%; padding: 10px 20px; border-radius: 18px; font-weight: 700; font-size: 24px; letter-spacing: -.02em; transform-origin: 0 100%; animation: wave 3.4s ease-in-out infinite; }
@@ -387,6 +390,7 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
 }
 /* Tablet hero, as in the "Tablet — Home (768)" frame in Figma: positions in % of the 768 × 900 hero. */
 @media (min-width: 761px) and (max-width: 1100px) {
+  .logo { font-size: 32px; }
   .float { left: var(--tx); top: var(--ty); width: var(--tw); }
   .float:has([data-edit-img="float1"]) { --tx: 8.5%;  --ty: 48.6%; --tw: 18.1%; }
   .float:has([data-edit-img="float2"]) { --tx: 10.2%; --ty: 69.4%; --tw: 18.4%; }
@@ -446,10 +450,10 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .about { grid-template-columns: 1fr; gap: 40px; }
   .about-text { font-size: 18px; }
   .services li { font-size: 18px; padding: 14px 18px; }
-  .logo { height: 40px; padding: 0 11px; font-size: 16px; box-shadow: 0 3px 0 var(--ink); }
+  .logo { font-size: 24px; }
   .hero { height: calc(920px + var(--shift, 0px)); background-size: 25% 12.5%; }
-  .hero-title { padding-top: 96px; font-size: 32px; }
-  .hero-sub { font-size: 16px; padding: 0 16px; }
+  .hero-title { padding-top: 96px; font-size: 32px; line-height: .94; } /* 32px lines, as in Figma */
+  .hero-sub { margin-top: 18px; font-size: 16px; padding: 0 16px; }
   /* Phone collage: three bands of works around the figure, sized to the screen width. */
   html[lang="uk"] { --shift: 64px; } /* the Ukrainian headline wraps to four lines */
   .float { left: var(--mx); top: calc(var(--my) + var(--shift, 0px)); width: var(--mw); }
@@ -462,8 +466,9 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .float:has([data-edit-img="float5"]) { --mx: 62.9%; --my: 764px; --mw: 23.7%; }
   .figure { width: 220px; margin-left: -110px; top: calc(530px + var(--shift, 0px)); }
   .fig-label { top: 190px; font-size: 12px; }
-  .hero-note { left: 28px; top: calc(280px + var(--shift, 0px)); width: 300px; font-size: 21px; }
-  .note-arrow { display: block; left: 176px; top: calc(395px + var(--shift, 0px)); transform: rotate(111deg); }
+  .hero-note { left: 26px; top: calc(281px + var(--shift, 0px)); width: 300px; font-size: 21px; }
+  .note-arrow { display: none; }
+  .note-arrow-phone { display: block; left: 187px; top: calc(385px + var(--shift, 0px)); } /* the phone frame's own arrow, curving down */
   .bubble { left: 52%; top: 470px; font-size: 18px; }
   .drag-hint { display: none; }
   .copyright { display: none; }
