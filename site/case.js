@@ -24,13 +24,19 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 1800);
   }
-  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Kyiv', hour: 'numeric', minute: '2-digit' });
+  // Browsers older than ~2022 only know the zone as Europe/Kiev and throw on Europe/Kyiv, which stopped the whole script.
+  const fmt = (() => {
+    for (const timeZone of ['Europe/Kyiv', 'Europe/Kiev']) {
+      try { return new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', minute: '2-digit' }); } catch (e) { /* try the next name */ }
+    }
+    return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
+  })();
   const tick = () => { $('#clock').textContent = fmt.format(new Date()); };
   tick(); setInterval(tick, 15000);
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     const text = btn.dataset.copy;
     try { await navigator.clipboard.writeText(text); }
-    catch {
+    catch (e) {
       const ta = Object.assign(document.createElement('textarea'), { value: text });
       document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
     }

@@ -9,11 +9,11 @@
   // Don't run inside someone else's frame (clickjacking): show nothing and take over the window.
   if (window.top !== window.self) {
     root.style.display = 'none';
-    try { window.top.location = window.self.location.href; } catch {}
+    try { window.top.location = window.self.location.href; } catch (e) {}
     return;
   }
-  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
   // Light only: the theme switch is gone from the Figma design (dark tokens stay in style.css).
   root.dataset.theme = 'light';
