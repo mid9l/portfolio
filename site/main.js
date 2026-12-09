@@ -38,11 +38,17 @@
   $$('[data-soon]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast(t('toast.soon')); }));
 
   /* ---------- headline split ---------- */
-  let wi = 0;
-  $$('[data-split]').forEach(line => {
-    const words = line.textContent.trim().split(/\s+/);
-    line.innerHTML = words.map(w => `<span class="w"><i style="--i:${wi++}">${w}</i></span>`).join(' ');
-  });
+  // Re-run on language switch so the Ukrainian headline rises word by word like the English one.
+  const escHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function splitHeadline() {
+    let wi = 0;
+    $$('[data-split]').forEach(line => {
+      const words = line.textContent.trim().split(/\s+/);
+      line.innerHTML = words.map(w => `<span class="w"><i style="--i:${wi++}">${escHtml(w)}</i></span>`).join(' ');
+    });
+  }
+  splitHeadline();
+  const replay = el => { if (!el) return; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
 
   /* ---------- nav indicator ---------- */
   const nav = $('.nav'), ind = $('.nav-ind');
@@ -194,6 +200,8 @@
   labelGravity();
 
   addEventListener('langchange', () => {
+    splitHeadline();
+    replay($('.hero-sub'));
     labelGravity();
     $$('.soon-pill').forEach(el => { el.textContent = t('soon'); });
     if (currentFilter !== 'all') applyFilter(currentFilter);

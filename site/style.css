@@ -9,8 +9,8 @@
   --white: #FFFFFF;
   --surface: #FFFFFF;   /* pills, cards, sheets */
   --on-ink: #FFFFFF;    /* text on an ink-coloured fill */
-  --line: var(--line);
-  --soft: var(--soft);
+  --line: rgba(17,17,17,.15);
+  --soft: rgba(17,17,17,.06);
   --m: 48px;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --sans: "Hanken Grotesk", system-ui, sans-serif;
@@ -369,26 +369,40 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .clock, .clients, .cats, .topbar .mail { display: none; }
   .prefs { gap: 10px; }
   .filters { grid-template-columns: repeat(3, auto); gap: 10px 32px; }
-  .nav { position: static; transform: none; margin-left: auto; }
+  .nav { position: relative; left: auto; transform: none; margin-left: auto; } /* relative: keeps the active-link pill inside the nav */
   .hero { height: 900px; }
+  .float { width: calc(var(--w) * .82); }
+  .hero-note { left: 9%; top: 31%; font-size: 22px; width: 320px; } /* above the posters, not on them */
+  .note-arrow { left: 42%; top: 41%; }
   .cards { grid-template-columns: repeat(2, 1fr); }
+  .works { padding-top: 96px; padding-bottom: 96px; }
+  .works-head { align-items: flex-end; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+  .case-head { grid-template-columns: 1fr; gap: 16px; padding: 36px 0 44px; }
+  .case-year { padding-top: 0; }
+  .case-side { max-width: 620px; }
+  .sheet-panel { inset: 20px; gap: 32px; padding: 24px 24px 0; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); }
+  .sheet-info { height: calc(100dvh - 40px - 24px); }
+  .contact { min-height: 0; }
+  .contact-inner { padding-bottom: 40px; }
 }
 @media (max-width: 760px) {
   :root { --m: 16px; }
   .topbar { padding: 16px; gap: 8px; }
-  .mail { display: none; }
-  .prefs { position: fixed; right: 16px; bottom: 16px; gap: 6px; }
-  .lang { width: 40px; height: 40px; font-size: 13px; }
+  .prefs { gap: 6px; }
+  .langs { gap: 4px; }
+  .lang { width: 36px; height: 36px; font-size: 12px; box-shadow: 0 3px 0 var(--ink); }
   .theme { width: 92px; height: 40px; padding: 0 15px 0 17px; }
   .theme-knob { left: 5px; top: 6px; width: 40px; height: 24px; }
   :root[data-theme="dark"] .theme-knob { transform: translateX(39px); }
   .gravity { left: 16px; right: auto; bottom: 24px; }
+  .works { padding-top: 56px; padding-bottom: 72px; }
   .works-head { flex-direction: column; align-items: stretch; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .works-right { justify-content: space-between; }
-  .nav { position: static; transform: none; margin-left: auto; padding: 4px; }
-  .nav { gap: 0; }
-  .nav a { padding: 6px 7px; font-size: 13px; }
+  .nav { padding: 3px; gap: 0; box-shadow: 0 3px 0 var(--ink); }
+  .nav-ind { top: 3px; bottom: 3px; }
+  .nav a { padding: 6px 9px; font-size: 13px; }
   .row-meta { gap: 12px; }
   .row-head { grid-template-columns: 1fr auto; }
   .row-year { display: none; }
@@ -403,7 +417,8 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .g-row[data-n="1"] .g-item { flex: 1 1 100%; }
   .case-next { margin-top: 72px; padding-bottom: 96px; }
   .s-grid { grid-template-columns: 1fr; gap: 12px; }
-  .s-stack { height: 260px; }
+  .s-stack { height: 240px; }
+  .s-stack img { height: 56%; } /* all three creatives stay inside a narrow card */
   .sheet-panel { inset: 12px 0 0; grid-template-columns: 1fr; gap: 24px; padding: 16px 12px 0; border-radius: 18px 18px 0 0; }
   .sheet-info { position: static; height: auto; padding-bottom: 0; gap: 14px; }
   .sheet-close { position: fixed; top: 24px; right: 20px; z-index: 2; }
@@ -418,14 +433,23 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .about { grid-template-columns: 1fr; gap: 40px; }
   .about-text { font-size: 18px; }
   .services li { font-size: 18px; padding: 14px 18px; }
-  .logo { height: 44px; padding: 0 12px; font-size: 16px; }
-  .hero { height: 900px; }
+  .logo { height: 40px; padding: 0 11px; font-size: 16px; box-shadow: 0 3px 0 var(--ink); }
+  .hero { height: calc(920px + var(--shift, 0px)); background-size: 25% 12.5%; }
   .hero-title { padding-top: 100px; font-size: 36px; }
   .hero-sub { font-size: 16px; padding: 0 16px; }
-  .float { width: calc(var(--w) * .58); top: calc(330px + var(--y) * .62); }
-  .figure { width: 220px; margin-left: -110px; top: 520px; }
+  /* Phone collage: three bands of works around the figure, sized to the screen width. */
+  html[lang="uk"] { --shift: 64px; } /* the Ukrainian headline wraps to four lines */
+  .float { left: var(--mx); top: calc(var(--my) + var(--shift, 0px)); width: var(--mw); }
+  .float:has([data-edit-img="float1"]) { --mx: 3%;  --my: 470px; --mw: 27%; }
+  .float:has([data-edit-img="float7"]) { --mx: 38%; --my: 462px; --mw: 21%; }
+  .float:has([data-edit-img="float3"]) { --mx: 66%; --my: 466px; --mw: 24%; }
+  .float:has([data-edit-img="float2"]) { --mx: 5%;  --my: 640px; --mw: 26%; }
+  .float:has([data-edit-img="float4"]) { --mx: 63%; --my: 610px; --mw: 31%; }
+  .float:has([data-edit-img="float6"]) { --mx: 6%;  --my: 784px; --mw: 37%; }
+  .float:has([data-edit-img="float5"]) { --mx: 54%; --my: 772px; --mw: 33%; }
+  .figure { width: 220px; margin-left: -110px; top: calc(530px + var(--shift, 0px)); }
   .fig-label { top: 190px; font-size: 12px; }
-  .hero-note { left: 16px; top: 300px; width: 250px; font-size: 20px; }
+  .hero-note { left: 20px; top: calc(305px + var(--shift, 0px)); width: 300px; font-size: 21px; }
   .note-arrow { display: none; }
   .bubble { left: 52%; top: 470px; font-size: 18px; }
   .drag-hint { display: none; }
@@ -443,8 +467,13 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .lb-nav { position: absolute; bottom: 20px; }
   .lb-prev { left: 20px; } .lb-next { right: 20px; }
   .lb-fig img { max-height: calc(100dvh - 200px); }
-  .contact-inner { padding-top: 110px; }
-  .mail-big { font-size: 16px; }
+  .contact-inner { padding-top: 96px; }
+  .glow { font-size: clamp(40px, 12vw, 56px); }
+  .mail-big { max-width: 100%; font-size: 15px; padding-left: 16px; gap: 8px; }
+  .mail-big .mail-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mail-big .btn-accent { font-size: 15px; padding: 10px 16px; flex-shrink: 0; }
+  .social { gap: 14px 28px; margin-top: 44px; }
+  .foot { padding-top: 24px; }
   .preview { display: none; }
 }
 
