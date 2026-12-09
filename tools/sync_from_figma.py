@@ -111,6 +111,9 @@ def from_figma(data, new_dir):
                     for key in ('client', 'kind', 'year', 'desc'):
                         if row.get(key):
                             entry[key] = row[key]
+                    ua = {k: v for k, v in (('series', row.get('ua', {}).get('title')), ('desc', row.get('ua', {}).get('desc')), ('kind', row.get('ua', {}).get('kind'))) if v}
+                    if ua:
+                        entry['ua'] = ua
                     entry['items'] = convert(row['rows'])
                     items.append(entry)
                     continue
@@ -156,6 +159,9 @@ def from_figma(data, new_dir):
             entry['behance'] = c['behance']
         if c.get('soon'):
             entry['soon'] = True
+        ua = {k: v for k, v in (c.get('ua') or {}).items() if v}
+        if ua:
+            entry['ua'] = ua  # Ukrainian title / label / desc
         entry['items'] = items
         cases.append(entry)
     if missing:

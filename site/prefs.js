@@ -39,17 +39,28 @@
     'contact.sub': 'Я Влад, графічний дизайнер з України. Роблю айдентику, постери, соцмережі та дизайн для реклами в Meta/Google, яку оцінюють у кліках. Від першого ескізу до файлів, що йдуть у друк або в Ads Manager.',
     'copy': 'Копіювати', 'copied': 'Скопійовано!', 'toast.copied': 'Пошту скопійовано — до зв’язку', 'toast.soon': 'Посилання скоро буде',
     'toast.zero': 'Невагомість увімкнено', 'toast.gravity': 'Гравітація повернулась',
+    'clock.city': 'Черкаси (UA)', 'meta.client': 'Клієнт', 'meta.format': 'Формат', 'meta.year': 'Рік', 'meta.creatives': 'Креативи',
+    'series.prev': '← Попередня серія', 'series.next': 'Наступна серія →', 'image': 'зображення', 'open.image': 'Відкрити зображення', 'video': 'відео',
     'soon': 'Скоро', 'back': 'Назад', 'next': 'Наступний кейс', 'behance': 'Дивитись на Behance ↗'
   };
   const EN = {
     'gravity.on': 'High gravity', 'gravity.off': 'Zero gravity', 'copy': 'Copy', 'copied': 'Copied!',
     'toast.copied': 'Email copied — talk soon', 'toast.soon': 'Link coming soon', 'toast.zero': 'Zero gravity: on', 'toast.gravity': 'Gravity is back',
-    'soon': 'Coming soon', 'behance': 'See on Behance ↗',
+    'soon': 'Coming soon', 'behance': 'See on Behance ↗', 'meta.client': 'Client', 'meta.format': 'Format', 'meta.year': 'Year', 'meta.creatives': 'Creatives',
+    'image': 'image', 'open.image': 'Open image', 'video': 'video',
     'f.ads': 'Ad material', 'f.branding': 'Branding', 'f.social': 'Social media', 'f.merch': 'Merch & packaging', 'f.photobook': 'Book', 'f.posters': 'Posters'
   };
 
   let lang = get('lang') === 'uk' ? 'uk' : 'en';
   const t = key => (lang === 'uk' ? UA[key] : EN[key]) ?? EN[key] ?? key;
+  // Case and series texts from works.js: the Ukrainian version lives in obj.ua (the yellow UA box in Figma).
+  const pick = (obj, field) => (lang === 'uk' && obj.ua && obj.ua[field]) || obj[field];
+  // "10 creatives" / "10 креативів" (Ukrainian has three plural forms).
+  const creatives = n => {
+    if (lang !== 'uk') return `${n} creative${n === 1 ? '' : 's'}`;
+    const d = n % 10, h = n % 100;
+    return `${n} ${d === 1 && h !== 11 ? 'креатив' : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'креативи' : 'креативів'}`;
+  };
 
   // Swap every translatable element, remembering its English HTML for the way back.
   let applied = false;
@@ -69,7 +80,7 @@
   }
 
   window.prefs = {
-    t, apply, get lang() { return lang; },
+    t, pick, creatives, apply, get lang() { return lang; },
     setLang(l) { lang = l; set('lang', l); apply(); }
   };
 

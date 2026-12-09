@@ -7,6 +7,7 @@
 //   a loose image named like a file → that file, full width
 //   any other frame / group / image → rendered as one picture, exactly as it looks in Figma
 //                                     (sync exports it by node id: {type:'shot'})
+// Texts named <field>.ua (the yellow "UA" box) are the Ukrainian version of that field.
 //   a frame named "series"          → an ad series: texts title / desc / client / kind (/ year)
 //                                     and a "creatives" frame whose children follow the rules above;
 //                                     on the site it is a card that opens the series in a sheet
@@ -26,6 +27,7 @@ function readRows(container) {
     if (k.name.startsWith('video/')) { rows.push({ type: 'video', url: k.name.slice(6) }); continue; }
     if (k.name === 'series' && 'children' in k) {
       rows.push({ type: 'series', title: text(k, 'title'), desc: text(k, 'desc'), client: text(k, 'client'), kind: text(k, 'kind'), year: text(k, 'year'),
+        ua: { title: text(k, 'title.ua'), desc: text(k, 'desc.ua'), kind: text(k, 'kind.ua') },
         rows: readRows(k.findOne(n => n.name === 'creatives')) });
       continue;
     }
@@ -53,6 +55,7 @@ return frames.map(f => {
     behance: text(f, 'behance'),
     cats: text(f, 'filters').split(/[,;]\s*/).map(s => s.trim().toLowerCase()).filter(Boolean),
     soon: status.includes('soon'),
+    ua: { title: text(f, 'title.ua'), label: text(f, 'label.ua'), desc: text(f, 'desc.ua') }, // the yellow UA box
     rows
   };
 });
