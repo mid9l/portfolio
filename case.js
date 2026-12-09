@@ -57,7 +57,7 @@
       <img src="assets/work/${n}.webp" width="${w}" height="${h}" alt="${esc(label)}, image ${i + 1}" loading="${list === 'case' && i < 2 ? 'eager' : 'lazy'}" decoding="async"></button>`;
   };
   const rowHtml = (it, list, label, counter) => {
-    if (it && it.video) return `<div class="g-row g-video"><iframe src="${it.video}" title="${esc(label)} video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>`;
+    if (it && it.video) return `<div class="g-row g-video"><iframe src="${it.video}" title="${esc(label)} video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media"></iframe></div>`;
     const row = Array.isArray(it) ? it : [it];
     return `<div class="g-row" data-n="${row.length}">${row.map(n => fig(n, list, counter.k++, label)).join('')}</div>`;
   };
