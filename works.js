@@ -77,7 +77,7 @@ window.CASES = [
     "items": [
       {
         "series": "AI prompts carousel",
-        "client": "Own content",
+        "client": "Dualio",
         "kind": "Instagram carousel",
         "desc": "Instagram carousel about AI image prompts: the hook, the steps and the result.",
         "items": [
