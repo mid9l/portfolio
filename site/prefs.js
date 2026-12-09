@@ -52,7 +52,9 @@
   };
 
   let lang = get('lang') === 'uk' ? 'uk' : 'en';
-  const t = key => (lang === 'uk' ? UA[key] : EN[key]) ?? EN[key] ?? key;
+  // No ?? here: older tablet browsers (Chrome < 80) stop on it and the whole page stays empty.
+  const first = (...v) => v.find(x => x !== undefined);
+  const t = key => first(lang === 'uk' ? UA[key] : EN[key], EN[key], key);
   // Case and series texts from works.js: the Ukrainian version lives in obj.ua (the yellow UA box in Figma).
   const pick = (obj, field) => (lang === 'uk' && obj.ua && obj.ua[field]) || obj[field];
   // "10 creatives" / "10 креативів" (Ukrainian has three plural forms).
