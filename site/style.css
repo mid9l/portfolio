@@ -43,6 +43,9 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+/* The focus ring is for keyboard users; after a tap or click (html.pointer, set in prefs.js) it stays hidden. */
+html.pointer :focus-visible { outline: none; }
+* { -webkit-tap-highlight-color: transparent; }
 
 .ui { font-family: var(--ui); font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
 .muted { opacity: .5; }
@@ -367,13 +370,9 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   .clock, .clients, .cats, .topbar .mail { display: none; }
-  .prefs { gap: 10px; }
+  .prefs { gap: 10px; margin-left: auto; }
   .filters { grid-template-columns: repeat(3, auto); gap: 10px 32px; }
-  .nav { position: relative; left: auto; transform: none; margin-left: auto; } /* relative: keeps the active-link pill inside the nav */
   .hero { height: 900px; }
-  .float { width: calc(var(--w) * .82); }
-  .hero-note { left: 9%; top: 31%; font-size: 22px; width: 320px; } /* above the posters, not on them */
-  .note-arrow { left: 42%; top: 41%; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .works { padding-top: 96px; padding-bottom: 96px; }
   .works-head { align-items: flex-end; }
@@ -385,6 +384,19 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .sheet-info { height: calc(100dvh - 40px - 24px); }
   .contact { min-height: 0; }
   .contact-inner { padding-bottom: 40px; }
+}
+/* Tablet hero, as in the "Tablet — Home (768)" frame in Figma: positions in % of the 768 × 900 hero. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .float { left: var(--tx); top: var(--ty); width: var(--tw); }
+  .float:has([data-edit-img="float1"]) { --tx: 8.5%;  --ty: 48.6%; --tw: 18.1%; }
+  .float:has([data-edit-img="float2"]) { --tx: 10.2%; --ty: 69.4%; --tw: 18.4%; }
+  .float:has([data-edit-img="float3"]) { --tx: 62%;   --ty: 36.7%; --tw: 16.3%; }
+  .float:has([data-edit-img="float4"]) { --tx: 75.3%; --ty: 44.2%; --tw: 19.4%; }
+  .float:has([data-edit-img="float5"]) { --tx: 57.6%; --ty: 74%;   --tw: 23.4%; }
+  .float:has([data-edit-img="float7"]) { --tx: 78.1%; --ty: 74.9%; --tw: 16%; }
+  .float:has([data-edit-img="float6"]) { display: none; }
+  .hero-note { left: 10%; top: 29%; font-size: 22px; width: 320px; }
+  .note-arrow { left: 36.7%; top: 41.4%; }
 }
 @media (max-width: 760px) {
   :root { --m: 16px; }
@@ -400,7 +412,8 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .works-head { flex-direction: column; align-items: stretch; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .works-right { justify-content: space-between; }
-  .nav { padding: 3px; gap: 0; box-shadow: 0 3px 0 var(--ink); }
+  .nav { position: relative; left: auto; transform: none; margin-left: auto; padding: 3px; gap: 0; box-shadow: 0 3px 0 var(--ink); } /* relative: keeps the active-link pill inside the nav */
+  .prefs { margin-left: 0; }
   .nav-ind { top: 3px; bottom: 3px; }
   .nav a { padding: 6px 9px; font-size: 13px; }
   .row-meta { gap: 12px; }
@@ -435,22 +448,22 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .services li { font-size: 18px; padding: 14px 18px; }
   .logo { height: 40px; padding: 0 11px; font-size: 16px; box-shadow: 0 3px 0 var(--ink); }
   .hero { height: calc(920px + var(--shift, 0px)); background-size: 25% 12.5%; }
-  .hero-title { padding-top: 100px; font-size: 36px; }
+  .hero-title { padding-top: 96px; font-size: 32px; }
   .hero-sub { font-size: 16px; padding: 0 16px; }
   /* Phone collage: three bands of works around the figure, sized to the screen width. */
   html[lang="uk"] { --shift: 64px; } /* the Ukrainian headline wraps to four lines */
   .float { left: var(--mx); top: calc(var(--my) + var(--shift, 0px)); width: var(--mw); }
-  .float:has([data-edit-img="float1"]) { --mx: 3%;  --my: 470px; --mw: 27%; }
-  .float:has([data-edit-img="float7"]) { --mx: 38%; --my: 462px; --mw: 21%; }
+  .float:has([data-edit-img="float1"]) { --mx: 5.9%; --my: 473px; --mw: 24.3%; }
+  .float:has([data-edit-img="float7"]) { --mx: 38.1%; --my: 462px; --mw: 21.1%; }
   .float:has([data-edit-img="float3"]) { --mx: 66%; --my: 466px; --mw: 24%; }
-  .float:has([data-edit-img="float2"]) { --mx: 5%;  --my: 640px; --mw: 26%; }
-  .float:has([data-edit-img="float4"]) { --mx: 63%; --my: 610px; --mw: 31%; }
-  .float:has([data-edit-img="float6"]) { --mx: 6%;  --my: 784px; --mw: 37%; }
-  .float:has([data-edit-img="float5"]) { --mx: 54%; --my: 772px; --mw: 33%; }
+  .float:has([data-edit-img="float2"]) { --mx: 8%;  --my: 636px; --mw: 20%; }
+  .float:has([data-edit-img="float4"]) { --mx: 65.6%; --my: 602px; --mw: 25.9%; }
+  .float:has([data-edit-img="float6"]) { --mx: 10.1%; --my: 775px; --mw: 25.1%; }
+  .float:has([data-edit-img="float5"]) { --mx: 62.9%; --my: 764px; --mw: 23.7%; }
   .figure { width: 220px; margin-left: -110px; top: calc(530px + var(--shift, 0px)); }
   .fig-label { top: 190px; font-size: 12px; }
-  .hero-note { left: 20px; top: calc(305px + var(--shift, 0px)); width: 300px; font-size: 21px; }
-  .note-arrow { display: none; }
+  .hero-note { left: 28px; top: calc(280px + var(--shift, 0px)); width: 300px; font-size: 21px; }
+  .note-arrow { display: block; left: 176px; top: calc(395px + var(--shift, 0px)); transform: rotate(111deg); }
   .bubble { left: 52%; top: 470px; font-size: 18px; }
   .drag-hint { display: none; }
   .copyright { display: none; }

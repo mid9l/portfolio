@@ -65,6 +65,10 @@
     setLang(l) { lang = l; set('lang', l); apply(); }
   };
 
+  // Taps and clicks hide the focus ring (phones drew it as a blue circle on the pill buttons); Tab brings it back.
+  addEventListener('pointerdown', () => root.classList.add('pointer'), true);
+  addEventListener('keydown', e => { if (e.key === 'Tab') root.classList.remove('pointer'); }, true);
+
   document.addEventListener('DOMContentLoaded', () => {
     // Page scripts call prefs.apply() before animating text; this is the fallback.
     if (lang === 'uk' && !applied) apply();
