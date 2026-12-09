@@ -58,7 +58,8 @@ html.pointer :focus-visible { outline: none; }
 .btn-accent.is-done { background: var(--ink); }
 
 /* ---------- top bar ---------- */
-.topbar { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; gap: 24px; padding: 24px 32px; pointer-events: none; }
+.topbar { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; gap: 24px; padding: 24px 32px; pointer-events: none; transition: transform .45s var(--ease); }
+.topbar.is-hidden { transform: translateY(-120%); } /* header.js: hidden while scrolling down */
 .topbar > * { pointer-events: auto; }
 /* Plain VY lettering, as in every Figma frame (no pill around it). */
 .logo.pill { background: none; border: 0; box-shadow: none; border-radius: 0; }
@@ -272,6 +273,8 @@ html.pointer :focus-visible { outline: none; }
 .case-behance:hover { transform: translateY(-2px) rotate(-2deg); }
 .g-marquee .marquee { margin: 0; width: 100%; border-radius: 6px; }
 .g-soon { display: grid; justify-items: start; gap: 24px; max-width: 760px; }
+.g-soon .book { width: 100%; max-width: 720px; } /* without a width the grid shrank the book to an icon */
+.g-soon .pb-soon { background: var(--accent); color: var(--white); } /* same colour as the soon pill on the homepage */
 .js .g-row[data-reveal], .js .g-soon[data-reveal], .js .case-next[data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js .g-row.in, .js .g-soon.in, .js .case-next.in { opacity: 1; transform: none; }
 .case-next { display: grid; gap: 12px; margin-top: 120px; padding: 48px 0 140px; border-top: 1px solid var(--line); }

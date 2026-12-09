@@ -80,7 +80,7 @@
   };
 
   if (c.soon && !c.items.length) {
-    gallery.innerHTML = `<div class="g-soon"><div class="book" aria-hidden="true"><div class="page page-l"><span></span><span></span><span></span></div><div class="page page-r"><span class="ph-big"></span><i>coming soon</i></div></div><p class="pill pb-soon" data-i18n="soon">${t('soon')}</p></div>`;
+    gallery.innerHTML = `<div class="g-soon"><div class="book" aria-hidden="true"><div class="page page-l"><span></span><span></span><span></span></div><div class="page page-r"><span class="ph-big"></span></div></div><p class="pill pb-soon" data-i18n="soon">${t('soon')}</p></div>`;
   } else {
     // Neighbouring series share one grid of cards; everything else is a plain row.
     const parts = [];
