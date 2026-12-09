@@ -7,6 +7,14 @@
   const pick = (o, f) => prefs.pick(o, f);
   const t = k => prefs.t(k);
 
+  // Older Safari (< 15.4) has no <dialog>: open and close the sheet and the viewer by attribute.
+  $$('dialog').forEach(d => {
+    if (d.showModal) return;
+    Object.defineProperty(d, 'open', { get: () => d.hasAttribute('open') });
+    d.showModal = () => d.setAttribute('open', '');
+    d.close = () => { d.removeAttribute('open'); d.dispatchEvent(new Event('close')); };
+  });
+
   /* ---------- toast, clock, copy ---------- */
   const toastEl = $('#toast');
   let toastTimer;
