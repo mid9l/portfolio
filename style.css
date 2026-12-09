@@ -412,10 +412,10 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .works-head { flex-direction: column; align-items: stretch; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .works-right { justify-content: space-between; }
-  .nav { position: relative; left: auto; transform: none; margin-left: auto; padding: 3px; gap: 0; box-shadow: 0 3px 0 var(--ink); } /* relative: keeps the active-link pill inside the nav */
+  .nav { position: relative; left: auto; transform: none; margin-left: auto; margin-right: 14px; padding: 3px; gap: 0; box-shadow: 0 3px 0 var(--ink); } /* relative: keeps the active-link pill inside the nav */
   .prefs { margin-left: 0; }
   .nav-ind { top: 3px; bottom: 3px; }
-  .nav a { padding: 6px 9px; font-size: 13px; }
+  .nav a { padding: 6px 12px; font-size: 13px; }
   .row-meta { gap: 12px; }
   .row-head { grid-template-columns: 1fr auto; }
   .row-year { display: none; }
@@ -492,4 +492,9 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* Narrow phones (360px): the wider Figma nav would push UA/EN off screen. */
+@media (max-width: 374px) {
+  .nav { margin-right: 0; }
+  .nav a { padding: 6px 8px; }
 }
