@@ -12,6 +12,7 @@ Fields are the elements marked in index.html:
     data-edit-img="key"    picture: value is a file name in assets/work (without .webp)
     data-edit-link="key"   social link: key = label, key.url = address ("" → "coming soon" toast)
 plus "email", which replaces the address everywhere on the homepage and case pages.
+The contact section (the footer) is copied into case.html after every run, so all pages share it.
 """
 import html
 import json
@@ -122,7 +123,20 @@ def apply(fields):
         changed.append('email')
 
     open(INDEX, 'w', encoding='utf-8').write(s)
+    mirror_footer(s)
     print('changed:', ', '.join(changed) if changed else 'nothing')
+
+
+FOOTER = re.compile(r'<section class="contact" id="contact">.*?</section>', re.S)
+
+
+def mirror_footer(index_html):
+    """Case pages carry the same footer as the homepage: copy the contact section over."""
+    case = os.path.join(SITE, 'case.html')
+    c = open(case, encoding='utf-8').read()
+    new = FOOTER.sub(lambda _: FOOTER.search(index_html).group(0), c, count=1)
+    if new != c:
+        open(case, 'w', encoding='utf-8').write(new)
 
 
 def from_figma(read, new_dir):
