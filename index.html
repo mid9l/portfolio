@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vladyslav Yevmenenko — brands, posters & ads</title>
+  <meta name="description" content="Graphic designer from Ukraine. Branding, social media, Meta & Google ads, posters, merch and packaging.">
+  <meta name="theme-color" content="#F6F6F3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Caveat&family=Hanken+Grotesk:wght@400;500;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="prefs.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="pill logo" href="#top" aria-label="Back to top">VY</a>
+  <p class="clock ui"><span class="muted">Cherkasy (UA)</span> <time id="clock">--:--</time></p>
+
+  <nav class="pill nav" aria-label="Main">
+    <span class="nav-ind" aria-hidden="true"></span>
+    <a href="#top" data-nav="me" data-i18n="nav.me">Me</a>
+    <a href="#work" data-nav="work" data-i18n="nav.work">Works</a>
+    <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+
+  <div class="prefs">
+    <div class="langs" role="group" aria-label="Language">
+      <button class="pill lang" type="button" data-lang="uk" aria-pressed="false">UA</button>
+      <button class="pill lang" type="button" data-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <h1 class="hero-title">
+      <span class="l1" data-split data-edit="hero.title1">I design brands, posters</span>
+      <span class="l2" data-split data-edit="hero.title2">&amp; ads people click.</span>
+    </h1>
+    <p class="hero-sub" data-edit="hero.sub">Graphic designer from Ukraine. Branding, social media, Meta &amp; Google ads.</p>
+
+    <div class="stage" id="stage">
+      <figure class="float" style="--x:8.5%;--y:48.5%;--w:170px" data-r="-9" data-depth="1.2">
+        <img data-edit-img="float1" src="assets/work/poster-red.webp" alt="DAYDREAM festival poster, red" draggable="false">
+      </figure>
+      <figure class="float" style="--x:24.5%;--y:59.0%;--w:172px" data-r="13" data-depth="1">
+        <img data-edit-img="float2" src="assets/work/ptsr-1.webp" alt="PTSD poster in ASCII characters" draggable="false">
+      </figure>
+      <figure class="float" style="--x:54.8%;--y:39.8%;--w:152px" data-r="13.6" data-depth="1.6">
+        <img data-edit-img="float3" src="assets/work/bh-smalltalk-07.webp" alt="Smalltalk social post" draggable="false">
+      </figure>
+      <figure class="float" style="--x:66.6%;--y:44.5%;--w:182px" data-r="-10.4" data-depth="0.8">
+        <img data-edit-img="float4" src="assets/work/hero-black-friday.webp" alt="MebliStock Black Friday ad" draggable="false">
+      </figure>
+      <figure class="float" style="--x:60.7%;--y:74.3%;--w:220px" data-r="-16.1" data-depth="0.7">
+        <img data-edit-img="float5" src="assets/work/tote.webp" alt="DAYDREAM tote bag and pouch" draggable="false">
+      </figure>
+      <figure class="float" style="--x:28.6%;--y:81.0%;--w:230px" data-r="4" data-depth="1.4">
+        <img data-edit-img="float6" src="assets/work/metro.webp" alt="DAYDREAM billboard in the metro" draggable="false">
+      </figure>
+      <figure class="float" style="--x:76.0%;--y:75.9%;--w:150px" data-r="8" data-depth="1.1">
+        <img data-edit-img="float7" src="assets/work/mebli-red-post.webp" alt="MebliStock ad creative" draggable="false">
+      </figure>
+
+      <div class="figure" id="figure" aria-hidden="true">
+        <svg viewBox="0 0 380 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/>
+            </pattern>
+          </defs>
+          <g class="fig-head"><ellipse cx="190" cy="133" rx="85" ry="103" fill="url(#dots)"/></g>
+          <path d="M0 420 C0 315 85 230 190 230 C295 230 380 315 380 420 L380 560 L0 560 Z" fill="url(#dots)"/>
+        </svg>
+        <span class="fig-label" data-i18n="fig.label">your cut-out photo goes here</span>
+      </div>
+
+      <p class="hero-note" data-edit="hero.note">Hi! I’m Vladyslav Yevmenenko.<br>A Graphic Designer who enjoy transforming ideas into visuals<br>that look strong and support<br>business &amp; marketing goals.</p>
+      <svg class="note-arrow" width="45" height="44" viewBox="0 0 45 44" aria-hidden="true"><path class="draw" d="M1 1C1.2 13 9.6 36.5 44 36.5M37.6 30.1 44 36.5 37.6 42.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+
+    <p class="copyright ui muted" data-i18n="copyright">© 2026 Vladyslav Yevmenenko</p>
+    <button class="gravity ui" id="gravity" type="button" role="switch" aria-checked="true">
+      <span id="gravityLabel">High gravity</span> <span class="dot" aria-hidden="true"></span>
+    </button>
+  </section>
+
+  <!-- WORK -->
+  <section class="works" id="work">
+    <div class="works-head">
+      <h2 class="visually-hidden">Selected work (<span id="count">0</span>)</h2>
+      <ul class="filters ui" aria-label="Filter work">
+        <li><button type="button" data-filter="ads" data-i18n="f.ads">Ad material</button></li>
+        <li><button type="button" data-filter="branding" data-i18n="f.branding">Branding</button></li>
+        <li><button type="button" data-filter="social" data-i18n="f.social">Social media</button></li>
+        <li><button type="button" data-filter="merch" data-i18n="f.merch">Merch &amp; packaging</button></li>
+        <li><button type="button" data-filter="photobook" data-i18n="f.photobook">Book</button></li>
+      </ul>
+      <p class="works-right ui">
+        <button type="button" class="filter-tag" id="filterTag" hidden></button>
+        <span class="muted" data-i18n="works.client">Client: project</span>
+      </p>
+    </div>
+    <ul class="rows" id="rows"></ul>
+    <div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="contact-inner">
+      <h2 class="glow"><span data-edit="contact.title1">Let’s make</span><span data-edit="contact.title2">something loud</span></h2>
+      <div class="pill mail mail-big">
+        <span class="mail-text">yevmenenko.design@gmail.com</span>
+        <button class="btn-accent" type="button" data-copy="yevmenenko.design@gmail.com">Copy</button>
+      </div>
+      <ul class="social ui">
+        <li><a data-edit-link="social1" href="https://www.instagram.com/sallamandrr/?hl=uk" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a data-edit-link="social2" href="https://www.behance.net/dewik1" target="_blank" rel="noopener">Behance</a></li>
+        <li><a data-edit-link="social3" href="https://t.me/sallamandrr/" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a data-edit-link="social4" href="https://www.linkedin.com/in/vladyslav-yevmenenko-b17b992b8/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <footer class="foot ui">
+      <span data-i18n="copyright">© 2026 Vladyslav Yevmenenko</span>
+    </footer>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="works.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
