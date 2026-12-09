@@ -99,7 +99,7 @@ def from_figma(data, new_dir):
             print(f"WARN {c['title']}: unknown filters {bad} (use {', '.join(sorted(CATS))})")
         counter = [1]
 
-        def convert(rows):
+        def convert(rows, look=None):
             items = []
             for row in rows:
                 if row['type'] == 'video':
@@ -114,7 +114,10 @@ def from_figma(data, new_dir):
                     ua = {k: v for k, v in (('series', row.get('ua', {}).get('title')), ('desc', row.get('ua', {}).get('desc')), ('kind', row.get('ua', {}).get('kind'))) if v}
                     if ua:
                         entry['ua'] = ua
-                    entry['items'] = convert(row['rows'])
+                    look = {}
+                    entry['items'] = convert(row['rows'], look)
+                    if look:
+                        entry['look'] = look  # creative -> [share of the column width, outlined]
                     items.append(entry)
                     continue
                 if row['type'] == 'shot' and row['name'].startswith('decor'):
@@ -129,6 +132,8 @@ def from_figma(data, new_dir):
                         items.append(name)
                     elif name in existing:
                         items.append(name)
+                    if look is not None and name in existing and (row.get('w', 1) < .99 or row.get('outline')):
+                        look[name] = [min(1, row.get('w', 1)), 1 if row.get('outline') else 0]
                     else:
                         missing.append((c['title'], row['id'], row['name']))
                     continue
@@ -150,6 +155,8 @@ def from_figma(data, new_dir):
                         missing.append((c['title'], img['id'], img['name']))
                 if names:
                     items.append(names[0] if len(names) == 1 else names)
+                    if look is not None and (row.get('w', 1) < .99 or row.get('outline')):
+                        look[names[0]] = [min(1, row.get('w', 1)), 1 if row.get('outline') else 0]
             return items
 
         items = convert(c['rows'])

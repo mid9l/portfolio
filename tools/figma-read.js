@@ -18,9 +18,11 @@ const inSeries = (n, root) => { for (let p = n.parent; p && p !== root; p = p.pa
 const text = (f, name) => { const t = f.findOne(n => n.type === 'TEXT' && n.name === name && !inSeries(n, f)); return t ? t.characters.trim() : ''; };
 const hasImage = n => 'fills' in n && Array.isArray(n.fills) && n.fills.some(p => p.type === 'IMAGE' && p.visible !== false);
 const box = n => n.absoluteBoundingBox;
-function readRows(container) {
+function readRows(container, sized) {
   const rows = [];
   if (!container) return rows;
+  // Inside an ad series every creative keeps the width it has in Figma (share of the column) and its outline.
+  const look = k => sized ? { w: +(k.width / container.width).toFixed(3), outline: Array.isArray(k.strokes) && k.strokes.some(p => p.visible !== false) && k.strokeWeight >= 1 } : {};
   const kids = container.children.filter(n => n.visible).sort((a, b) => box(a).y - box(b).y);
   for (const k of kids) {
     if (k.name.startsWith('decor')) continue; // helper placeholders, not content
@@ -28,17 +30,17 @@ function readRows(container) {
     if (k.name === 'series' && 'children' in k) {
       rows.push({ type: 'series', title: text(k, 'title'), desc: text(k, 'desc'), client: text(k, 'client'), kind: text(k, 'kind'), year: text(k, 'year'),
         ua: { title: text(k, 'title.ua'), desc: text(k, 'desc.ua'), kind: text(k, 'kind.ua') },
-        rows: readRows(k.findOne(n => n.name === 'creatives')) });
+        rows: readRows(k.findOne(n => n.name === 'creatives'), true) });
       continue;
     }
     if (k.name === 'row' && 'children' in k) {
       const imgs = k.children.filter(n => n.visible).sort((a, b) => box(a).x - box(b).x);
-      rows.push({ type: 'row', imgs: imgs.map(n => ({ name: n.name, id: n.id })) });
+      rows.push({ type: 'row', imgs: imgs.map(n => ({ name: n.name, id: n.id })), ...look(k) });
       continue;
     }
     rows.push(hasImage(k) && !('children' in k)
-      ? { type: 'row', imgs: [{ name: k.name, id: k.id }] }
-      : { type: 'shot', id: k.id, name: k.name });
+      ? { type: 'row', imgs: [{ name: k.name, id: k.id }], ...look(k) }
+      : { type: 'shot', id: k.id, name: k.name, ...look(k) });
   }
   return rows;
 }

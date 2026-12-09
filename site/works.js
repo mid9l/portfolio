@@ -125,11 +125,11 @@ window.CASES = [
     ],
     "year": "2026",
     "label": "Ad creatives",
-    "desc": "Meta and Google creatives for e-commerce: Black Friday packs for MebliStock and Uvisni — posts, stories and site banners. Average CTR 3.5% across 33 creatives; the best one reached 6.1%.",
+    "desc": "Meta and Google creatives for e-commerce: average CTR 3.5% across 33 creatives; the best one reached 6.1%.",
     "ua": {
       "title": "Реклама Google/Meta",
       "label": "Рекламні креативи",
-      "desc": "Креативи для Meta і Google для e-commerce: пакети до Black Friday для MebliStock і Uvisni — пости, сторіс і банери для сайту. Середній CTR 3,5% на 33 креативах; найкращий сягнув 6,1%."
+      "desc": "Креативи для Meta і Google для e-commerce: середній CTR 3,5% на 33 креативах; найкращий сягнув 6,1%."
     },
     "items": [
       {
@@ -141,6 +141,48 @@ window.CASES = [
           "series": "MebliStock",
           "desc": "Пакет: пост у стрічку, сторіс і банер для сайту.",
           "kind": "Реклама Meta · Google Display"
+        },
+        "look": {
+          "google-meta-ads-187-1319": [
+            0.604,
+            1
+          ],
+          "google-meta-ads-187-1289": [
+            0.483,
+            1
+          ],
+          "google-meta-ads-187-1386": [
+            0.544,
+            1
+          ],
+          "google-meta-ads-187-1359": [
+            0.604,
+            1
+          ],
+          "mebli-banner": [
+            1,
+            1
+          ],
+          "mebli-post": [
+            0.61,
+            1
+          ],
+          "mebli-story": [
+            0.61,
+            1
+          ],
+          "google-meta-ads-187-1431": [
+            0.63,
+            1
+          ],
+          "google-meta-ads-187-1402": [
+            0.788,
+            1
+          ],
+          "google-meta-ads-187-1459": [
+            0.788,
+            1
+          ]
         },
         "items": [
           "google-meta-ads-187-1319",
@@ -164,6 +206,36 @@ window.CASES = [
           "series": "Uvisni",
           "desc": "Пакет: пост у стрічку, сторіс і банер для сайту.",
           "kind": "Реклама Meta · Google Display"
+        },
+        "look": {
+          "google-meta-ads-1": [
+            0.697,
+            0
+          ],
+          "google-meta-ads-184-707": [
+            0.576,
+            0
+          ],
+          "google-meta-ads-184-641": [
+            0.64,
+            0
+          ],
+          "google-meta-ads-187-1711": [
+            0.536,
+            0
+          ],
+          "google-meta-ads-187-1488": [
+            0.595,
+            0
+          ],
+          "google-meta-ads-187-1656": [
+            0.595,
+            0
+          ],
+          "google-meta-ads-187-1600": [
+            0.476,
+            0
+          ]
         },
         "items": [
           "uvisni-banner",

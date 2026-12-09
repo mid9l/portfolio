@@ -70,15 +70,18 @@
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const flat = items => items.flatMap(it => typeof it === 'string' ? [it] : Array.isArray(it) ? it : []);
   // Each picture remembers its list (the case, or one ad series) and its place in it, for the viewer.
-  const fig = (n, list, i, label) => {
+  const fig = (n, list, i, label, outlined) => {
     const [w, h] = SIZES[n] || [1200, 1200];
-    return `<button type="button" class="g-item" style="--r:${ratio(n).toFixed(3)}" data-list="${list}" data-k="${i}" aria-label="${t('open.image')} ${i + 1}">
+    return `<button type="button" class="g-item${outlined ? ' is-outlined' : ''}" style="--r:${ratio(n).toFixed(3)}" data-list="${list}" data-k="${i}" aria-label="${t('open.image')} ${i + 1}">
       <img src="assets/work/${n}.webp" width="${w}" height="${h}" alt="${esc(label)}, ${t('image')} ${i + 1}" loading="${list === 'case' && i < 2 ? 'eager' : 'lazy'}" decoding="async"></button>`;
   };
-  const rowHtml = (it, list, label, counter) => {
+  // look (ad series only): creative -> [share of the column width, outlined], as laid out in Figma.
+  const rowHtml = (it, list, label, counter, look) => {
     if (it && it.video) return `<div class="g-row g-video"><iframe src="${it.video}" title="${esc(label)} ${t('video')}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media"></iframe></div>`;
     const row = Array.isArray(it) ? it : [it];
-    return `<div class="g-row" data-n="${row.length}">${row.map(n => fig(n, list, counter.k++, label)).join('')}</div>`;
+    const lk = look && look[row[0]];
+    const sized = lk && row.length === 1 && lk[0] < .99;
+    return `<div class="g-row${sized ? ' is-sized' : ''}" data-n="${row.length}"${sized ? ` style="--w:${(lk[0] * 100).toFixed(1)}%"` : ''}>${row.map(n => fig(n, list, counter.k++, label, lk && lk[1])).join('')}</div>`;
   };
 
   // Ad / social series: a card on the page that opens the whole series in a sheet, like a project on 6g-studio.
@@ -142,7 +145,7 @@
     cur = i;
     sheetTexts();
     const counter = { k: 0 };
-    $('#sheetFeed').innerHTML = s.items.map(it => rowHtml(it, s.id, pick(s, 'series'), counter)).join('');
+    $('#sheetFeed').innerHTML = s.items.map(it => rowHtml(it, s.id, pick(s, 'series'), counter, s.look)).join('');
     $$('#sheetFeed .g-row').forEach((r, j) => r.style.setProperty('--d', `${Math.min(j, 5) * 70}ms`));
     $('#sheetNav').hidden = series.length < 2;
     $('#sheetPanel').scrollTop = 0;
