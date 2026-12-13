@@ -49,14 +49,14 @@
     'f.ads': 'Ad material', 'f.branding': 'Branding', 'f.social': 'Social media', 'f.merch': 'Merch & packaging', 'f.photobook': 'Book', 'f.posters': 'Posters'
   };
 
-  // English pages live at the site root, Ukrainian ones in /uk/ (built by tools/build_pages.py, lang="uk").
+  // English pages live at the site root, Ukrainian ones in /ua/ (built by tools/build_pages.py, lang="uk").
   // The UA / EN switch opens the same page in the other language.
   try { localStorage.removeItem('lang'); sessionStorage.removeItem('lang'); } catch (e) {} // old in-page switching
   let lang = root.lang === 'uk' ? 'uk' : 'en';
   const otherPage = l => {
     const path = location.pathname;
-    if (l === 'uk' && lang !== 'uk') return path.replace(/\/([^/]*)$/, '/uk/$1');
-    if (l === 'en' && lang === 'uk') return path.replace(/\/uk\/([^/]*)$/, '/$1');
+    if (l === 'uk' && lang !== 'uk') return path.replace(/\/([^/]*)$/, '/ua/$1');
+    if (l === 'en' && lang === 'uk') return path.replace(/\/ua\/([^/]*)$/, '/$1');
     return null;
   };
   // No ?? here: older tablet browsers (Chrome < 80) stop on it and the whole page stays empty.
