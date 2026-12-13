@@ -106,9 +106,9 @@ def fill(page, el_id, text):
 UK = BASE + 'uk/'  # folder of the Ukrainian pages
 NAME_UK = 'Владислав Євмененко'
 HOME = {
-    'en': ('Vladyslav Yevmenenko — Graphic Designer: Branding, Posters & Ads',
+    'en': ('Vladyslav Yevmenenko — Graphic Designer, Branding & Ads',
            'Graphic designer from Ukraine creating brand identities, posters, social media and Meta & Google ads that people click. See selected work and get in touch.'),
-    'uk': ('Владислав Євмененко — графічний дизайнер: брендинг, постери та реклама',
+    'uk': ('Владислав Євмененко — графічний дизайнер з України',
            'Графічний дизайнер з України: айдентика, постери, дизайн для соцмереж і реклами в Meta та Google, на яку клікають. Дивіться вибрані роботи та пишіть.'),
 }
 # Site files that /uk/ pages reach one folder up.
@@ -163,10 +163,89 @@ def set_meta(page, title, desc, url, lang):
     return page.replace('"inLanguage": "en"', f'"inLanguage": "{lang}"')
 
 
+def sizes():
+    js = open(os.path.join(SITE, 'works.js'), encoding='utf-8').read()
+    return json.loads(re.search(r'window\.IMG_SIZES = (\{.*?\});', js, re.S).group(1))
+
+
+def short_title(parts):
+    """First variant that fits a search result (about 60 characters)."""
+    for t in parts:
+        if len(t) <= 60:
+            return t
+    return parts[-1]
+
+
+def long_desc(desc, label, lang):
+    """Descriptions under ~120 characters get the kind of work and who did it, so the snippet is not cut short."""
+    if len(desc) >= 120:
+        return desc
+    tail = f' {label} — Владислав Євмененко, графічний дизайнер з України.' if lang == 'uk' else f' {label} by Vladyslav Yevmenenko, graphic designer from Ukraine.'
+    return desc.rstrip() + tail
+
+
+def gallery_html(c, lang, S):
+    """The case gallery as case.js draws it, already in the HTML so search engines see every picture and its alt."""
+    e = lambda t: html.escape(str(t), quote=True)
+    T = (lambda o, f: (o.get('ua') or {}).get(f) or o.get(f, '')) if lang == 'uk' else (lambda o, f: o.get(f, ''))
+    if c.get('soon') and not c['items']:
+        return ''
+    out, k, label = [], 0, T(c, 'title')
+    cards = []
+
+    def fig(n, i, alt):
+        w, h = S.get(n, [1200, 1200])
+        img = 'зображення' if lang == 'uk' else 'image'
+        return (f'<button type="button" class="g-item" style="--r:{w / h:.3f}" data-list="case" data-k="{i}" aria-label="{e(alt)}, {img} {i + 1}">'
+                f'<img src="assets/work/{n}.webp" width="{w}" height="{h}" alt="{e(alt)}, {img} {i + 1}" loading="{"eager" if i < 2 else "lazy"}" decoding="async"></button>')
+
+    def flush():
+        if cards:
+            out.append(f'<div class="s-grid" data-n="{len(cards)}">' + ''.join(cards) + '</div>')
+            cards.clear()
+    for it in c['items']:
+        if isinstance(it, dict) and 'series' in it:
+            name = T(it, 'series')
+            pics = flat(it['items'])[:3]
+            cards.append(f'<button type="button" class="s-card"><span class="s-stack" aria-hidden="true">'
+                         + ''.join(f'<img src="assets/work/{n}.webp" alt="" loading="lazy">' for n in pics)
+                         + f'</span><span class="s-info"><span class="s-title">{e(name)}</span></span></button>')
+            continue
+        flush()
+        if isinstance(it, dict) and it.get('video'):
+            continue
+        row = it if isinstance(it, list) else [it]
+        out.append(f'<div class="g-row" data-n="{len(row)}">' + ''.join(fig(n, k + j, label) for j, n in enumerate(row)) + '</div>')
+        k += len(row)
+    flush()
+    return '\n    '.join(out)
+
+
+def rows_html(cs, lang):
+    """The homepage list of cases as plain links (main.js redraws it with filters and previews)."""
+    e = lambda t: html.escape(str(t), quote=False)
+    soon = 'Скоро' if lang == 'uk' else 'Coming soon'
+    items = []
+    for c in cs:
+        T = (lambda f: (c.get('ua') or {}).get(f) or c[f]) if lang == 'uk' else (lambda f: c[f])
+        pill = f'<span class="soon-pill">{soon}</span>' if c.get('soon') else ''
+        items.append(f'<li class="row"><a class="row-head" href="{slug(c["title"])}.html"><span class="row-year ui">{e(c.get("year", ""))}</span>'
+                     f'<span class="row-title">{e(T("title"))}</span><span class="row-meta ui">{pill}<span class="muted row-label">{e(T("label"))}</span>'
+                     f'<span class="row-arrow" aria-hidden="true">→</span></span></a></li>')
+    return ''.join(items)
+
+
+def put_rows(page, cs, lang):
+    return re.sub(r'(<ul class="rows" id="rows">).*?(</ul>)', lambda m: m.group(1) + rows_html(cs, lang) + m.group(2), page, count=1, flags=re.S)
+
+
 def build():
     cs = cases()
     UA = ua_dict()
     template = I18N.sub('', GENERATED.sub('', open(os.path.join(SITE, 'case.html'), encoding='utf-8').read()))
+    template = re.sub(r'\s*<meta name="robots"[^>]*>', '', template)
+    template = re.sub(r'\s*<link rel="icon"[^>]*>', '', template)
+    S = sizes()
     home_og = 'assets/og/home.jpg'
     person = {'@id': BASE + '#person'}
     os.makedirs(os.path.join(SITE, 'uk'), exist_ok=True)
@@ -185,8 +264,11 @@ def build():
         for lang in ('en', 'uk'):
             T = (lambda f: ua.get(f) or c[f]) if lang == 'uk' else (lambda f: c[f])
             url = uk_url if lang == 'uk' else en_url
-            title = f"{T('title')} — {T('label')}, {NAME_UK}" if lang == 'uk' else f"{c['title']} — {c['label']} by {NAME}"
-            desc = clip(T('desc'))
+            if lang == 'uk':
+                title = short_title([f"{T('title')} — {T('label')}, {NAME_UK}", f"{T('title')} — {NAME_UK}", f"{T('title')} — портфоліо", T('title')])
+            else:
+                title = short_title([f"{c['title']} — {c['label']} by {NAME}", f"{c['title']} — {NAME}", f"{c['title']} — portfolio", c['title']])
+            desc = clip(long_desc(T('desc'), T('label'), lang))
             ld = {'@context': 'https://schema.org', '@type': 'CreativeWork', 'name': T('title'), 'description': T('desc'),
                   'genre': T('label'), 'url': url, 'image': BASE + image, 'dateCreated': c.get('year', ''),
                   'creator': {'@type': 'Person', 'name': NAME, **person}, 'inLanguage': lang}
@@ -201,6 +283,7 @@ def build():
             p = fill(p, 'caseTitle', T('title'))
             p = fill(p, 'caseLabel', T('label'))
             p = fill(p, 'caseDesc', T('desc'))
+            p = re.sub(r'(<div class="gallery" id="gallery">).*?(</div>\n\n  <a class="case-next")', lambda m: m.group(1) + '\n    ' + gallery_html(c, lang, S) + '\n  ' + m.group(2), p, count=1, flags=re.S)
             p = fill(p, 'caseNextTitle', (nxt.get('ua', {}).get('title') or nxt['title']) if lang == 'uk' else nxt['title'])
             p = p.replace('id="caseNext" href="#"', f'id="caseNext" href="{slug(nxt["title"])}.html"', 1)
             if lang == 'uk':
@@ -226,10 +309,10 @@ def build():
         tag = re.sub(r'\s(width|height)="\d+"', '', tag)
         return tag.replace('<img ', f'<img width="{w}" height="{h}" ', 1)
     idx = re.sub(r'<img [^>]*src="assets/work/[^"]+\.webp"[^>]*>', sized, idx)
-    idx = set_meta(put_alternates(idx, BASE, UK), *HOME['en'], BASE, 'en')
+    idx = set_meta(put_alternates(put_rows(idx, cs, 'en'), BASE, UK), *HOME['en'], BASE, 'en')
     open(ip, 'w', encoding='utf-8').write(idx)
     # its Ukrainian twin
-    uk_idx = set_meta(to_uk(idx, UA), *HOME['uk'], UK, 'uk')
+    uk_idx = set_meta(put_rows(to_uk(idx, UA), cs, 'uk'), *HOME['uk'], UK, 'uk')
     open(os.path.join(SITE, 'uk', 'index.html'), 'w', encoding='utf-8').write(uk_idx)
 
     today = date.today().isoformat()

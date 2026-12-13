@@ -83,6 +83,7 @@
   /* ---------- works: case rows, each opens its own case page ---------- */
   const CAT_KEYS = { branding: 1, social: 1, ads: 1, posters: 1, merch: 1, photobook: 1 };
   const rowsEl = $('#rows'), countEl = $('#count'), filterTag = $('#filterTag');
+  rowsEl.textContent = ''; // the HTML carries a static copy of the list for search engines; rebuilt here
   const cases = (window.CASES || []).map(c => {
     const li = document.createElement('li');
     li.className = 'row';
