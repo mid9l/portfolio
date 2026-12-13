@@ -161,7 +161,8 @@ def from_figma(read, new_dir):
             missing.append((key, img['id']))
             continue
         name = f"home-{key.replace('.', '-')}-{img['hash'][:6]}"
-        im = Image.open(src).convert('RGB')
+        im = Image.open(src)
+        im = im.convert('RGBA' if 'A' in im.getbands() else 'RGB')  # the cut-out photo keeps its transparency
         if im.width > 1000:
             im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
         im.save(os.path.join(WORK, name + '.webp'), 'WEBP', quality=82, method=6)

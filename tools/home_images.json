@@ -42,5 +42,9 @@
  "card4.img": {
   "hash": "c2bf3a7a805795652e8ad7efc7a319d64e7bed08",
   "file": "mebli-interior"
+ },
+ "myphoto": {
+  "hash": "7959557df8963fd373616f8c3d63e7e9ed7cf42c",
+  "file": "my-photo"
  }
 }
