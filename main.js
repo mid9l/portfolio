@@ -4,7 +4,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const prefs = window.prefs || { t: k => k, lang: 'en', apply() {}, pick: (o, f) => o[f] };
   const t = k => prefs.t(k);
-  const A = document.documentElement.dataset.root || ''; // "../" on the /ua/ pages
+  const A = document.documentElement.dataset.root || ''; // "../" on the /uk/ pages
   if (prefs.lang === 'uk') prefs.apply(); // translate before the headline is split into words
 
   /* ---------- toast ---------- */
