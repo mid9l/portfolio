@@ -102,7 +102,9 @@ html.pointer :focus-visible { outline: none; }
 @keyframes fade { to { opacity: .6; } }
 
 .stage { position: absolute; inset: 0; }
-.float { position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: 3; cursor: grab; touch-action: none; user-select: none; will-change: transform;
+/* The hero is laid out from the centre with the Figma offsets, so photo, cards, note and arrow keep
+   their places relative to each other on any screen width. */
+.float { position: absolute; left: calc(50% + var(--cx, 0px)); top: var(--y); width: var(--w); z-index: 3; cursor: grab; touch-action: none; user-select: none; will-change: transform;
   transform: rotate(calc(var(--r, 0) * 1deg)); opacity: 0; animation: pop .8s var(--ease) forwards; animation-delay: calc(var(--n, 0) * 80ms + 500ms); }
 @keyframes pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
 .float img { width: 100%; border-radius: 6px; box-shadow: 0 14px 28px rgba(0,0,0,.18); background: var(--surface); pointer-events: none; transition: box-shadow .3s var(--ease); }
@@ -121,8 +123,8 @@ html.pointer :focus-visible { outline: none; }
 .figure .me { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none; -webkit-user-drag: none; user-select: none; }
 :is(.float:has([data-edit-img="float1"]), .float:has([data-edit-img="float6"]), .float:has([data-edit-img="float7"]), .float:has([data-edit-img="float3"]), .float:has([data-edit-img="float5"])) { z-index: 1; }
 
-.hero-note { position: absolute; z-index: 4; left: 21.8%; top: 37.9%; width: 344px; color: var(--blue); font-family: var(--hand); font-size: 24px; line-height: .95; transform: rotate(-9.3deg); pointer-events: none; }
-.note-arrow { position: absolute; z-index: 4; left: 36.3%; top: 49.8%; color: var(--blue); pointer-events: none; }
+.hero-note { position: absolute; z-index: 4; left: calc(50% - 406px); top: 379px; width: 344px; color: var(--blue); font-family: var(--hand); font-size: 24px; line-height: .95; transform: rotate(-9.3deg); pointer-events: none; }
+.note-arrow { position: absolute; z-index: 4; left: calc(50% - 197px); top: 498px; color: var(--blue); pointer-events: none; }
 .note-arrow-phone, .note-arrow-tablet { display: none; animation: fadeIn .8s var(--ease) 1.5s both; }
 @keyframes fadeIn { from { opacity: 0; } }
 .note-arrow .draw { stroke-dasharray: 160; stroke-dashoffset: 160; animation: draw 1s var(--ease) 1.5s forwards; }
@@ -408,18 +410,19 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
 /* Tablet hero, as in the "Tablet — Home (768)" frame in Figma: positions in % of the 768 × 900 hero. */
 @media (min-width: 761px) and (max-width: 1100px) {
   .logo { font-size: 32px; }
-  .float { left: var(--tx, var(--x)); top: var(--ty, var(--y)); width: var(--tw, var(--w)); } /* fallbacks for browsers without :has() */
+  .float { left: calc(50% + var(--tcx, var(--cx, 0px))); top: var(--ty, var(--y)); width: var(--tw, var(--w)); } /* fallbacks for browsers without :has() */
   .float, :is(.float:has([data-edit-img="float1"]), .float:has([data-edit-img="float6"]), .float:has([data-edit-img="float7"]), .float:has([data-edit-img="float3"]), .float:has([data-edit-img="float5"])) { z-index: 3; }
-  .float:has([data-edit-img="float1"]) { --tx: 10.8%; --ty: 53.2%; --tw: 18.1%; }
-  .float:has([data-edit-img="float2"]) { --tx: 4.7%;  --ty: 65.2%; --tw: 18.4%; z-index: 1; }
-  .float:has([data-edit-img="float3"]) { --tx: 62%;   --ty: 36.7%; --tw: 16.3%; z-index: 1; }
-  .float:has([data-edit-img="float4"]) { --tx: 71.6%; --ty: 54.7%; --tw: 19.4%; --rot: 24.6; }
-  .float:has([data-edit-img="float7"]) { --tx: 78.1%; --ty: 74.9%; --tw: 16%; }
+  .float:has([data-edit-img="float1"]) { --tcx: -301px; --ty: 479px; --tw: 139px; }
+  .float:has([data-edit-img="float2"]) { --tcx: -348px; --ty: 587px; --tw: 141px; z-index: 1; }
+  .float:has([data-edit-img="float3"]) { --tcx: 92px;   --ty: 330px; --tw: 125px; z-index: 1; }
+  .float:has([data-edit-img="float4"]) { --tcx: 166px;  --ty: 492px; --tw: 149px; --rot: 24.6; }
+  .float:has([data-edit-img="float7"]) { --tcx: 216px;  --ty: 674px; --tw: 123px; }
   .float:has([data-edit-img="float5"]), .float:has([data-edit-img="float6"]) { display: none; }
-  .figure { left: 16.7%; top: 26.8%; width: 69%; height: auto; aspect-ratio: 530 / 582; }
-  .hero-note { left: 10%; top: 29%; font-size: 22px; width: 320px; }
+  .figure { left: calc(50% - 256px); top: 241px; width: 530px; height: 582px; }
+  .hero-title { font-size: 41px; } /* as in the Tablet frame, so the subtitle never reaches the note */
+  .hero-note { left: calc(50% - 307px); top: 261px; font-size: 22px; width: 320px; }
   .note-arrow { display: none; }
-  .note-arrow-tablet { display: block; left: 41.1%; top: 31.1%; }
+  .note-arrow-tablet { display: block; left: calc(50% - 69px); top: 280px; }
 }
 @media (max-width: 760px) {
   :root { --m: 16px; }
@@ -477,7 +480,7 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .hero-sub { margin-top: 18px; font-size: 16px; padding: 0 16px; }
   /* Phone collage: three bands of works around the figure, sized to the screen width. */
   html[lang="uk"] { --shift: 64px; } /* the Ukrainian headline wraps to four lines */
-  .float { left: var(--mx, var(--x)); top: calc(var(--my, var(--y)) + var(--shift, 0px)); width: var(--mw, 26%); }
+  .float { left: var(--mx, 5%); top: calc(var(--my, var(--y)) + var(--shift, 0px)); width: var(--mw, 26%); }
   /* Phone: the works can't be dragged here, the page scrolls through them. */
   .float, :is(.float:has([data-edit-img="float1"]), .float:has([data-edit-img="float6"]), .float:has([data-edit-img="float7"]), .float:has([data-edit-img="float3"]), .float:has([data-edit-img="float5"])) { pointer-events: none; touch-action: auto; z-index: 3; }
   .float:has([data-edit-img="float1"]) { --mx: 5.9%;  --my: 418px; --mw: 24.3%; z-index: 1; }
