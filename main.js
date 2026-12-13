@@ -203,6 +203,25 @@
     s.el.addEventListener('pointercancel', end);
   });
 
+  // The photo gives a little when pulled (a fifth of the pointer's move, at most 24 × 16 px) and springs back.
+  const pull = { x: 0, y: 0, drag: null };
+  figure.addEventListener('pointerdown', e => {
+    if (phone()) return;
+    e.preventDefault();
+    figure.setPointerCapture(e.pointerId);
+    pull.drag = { sx: e.clientX, sy: e.clientY };
+    figure.classList.add('is-pulled');
+  });
+  figure.addEventListener('pointermove', e => {
+    if (!pull.drag) return;
+    pull.x = Math.max(-24, Math.min(24, (e.clientX - pull.drag.sx) * .2));
+    pull.y = Math.max(-16, Math.min(16, (e.clientY - pull.drag.sy) * .2));
+  });
+  const letGo = () => { pull.drag = null; figure.classList.remove('is-pulled'); };
+  figure.addEventListener('pointerup', letGo);
+  figure.addEventListener('pointercancel', letGo);
+  figure.addEventListener('dragstart', e => e.preventDefault());
+
   function setGravity(on) {
     zeroG = on;
     gravityBtn.setAttribute('aria-checked', String(on));
@@ -251,7 +270,8 @@
         const tilt = s.r + Math.max(-12, Math.min(12, s.vx * .6));
         s.el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) rotate(${tilt}deg)`;
       });
-      figure.style.transform = `translate3d(${mx * 14}px, ${my * 8}px, 0)`;
+      if (!pull.drag) { pull.x *= .85; pull.y *= .85; } // spring back
+      figure.style.transform = `translate3d(${mx * 14 + pull.x}px, ${my * 8 + pull.y}px, 0) rotate(${pull.x * .08}deg)`;
     }
 
     requestAnimationFrame(frame);
