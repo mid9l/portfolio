@@ -107,7 +107,7 @@ html.pointer :focus-visible { outline: none; }
 .float { position: absolute; left: calc(50% + var(--cx, 0px)); top: var(--y); width: var(--w); z-index: 3; cursor: grab; touch-action: none; user-select: none; will-change: transform;
   transform: rotate(calc(var(--r, 0) * 1deg)); opacity: 0; animation: pop .8s var(--ease) forwards; animation-delay: calc(var(--n, 0) * 80ms + 500ms); }
 @keyframes pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
-.float img { width: 100%; border-radius: 6px; box-shadow: 0 14px 28px rgba(0,0,0,.18); background: var(--surface); pointer-events: none; transition: box-shadow .3s var(--ease); }
+.float img { width: 100%; height: auto; /* width/height attributes are only there to reserve space */ border-radius: 6px; box-shadow: 0 14px 28px rgba(0,0,0,.18); background: var(--surface); pointer-events: none; transition: box-shadow .3s var(--ease); }
 .float:hover img { box-shadow: 0 22px 40px rgba(0,0,0,.24); }
 .float.is-dragging { cursor: grabbing; z-index: 10; }
 .float.is-dragging img, .float.is-dragging.float-ph { box-shadow: 0 30px 50px rgba(0,0,0,.28); }
