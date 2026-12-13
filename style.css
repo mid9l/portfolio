@@ -125,8 +125,11 @@ html.pointer :focus-visible { outline: none; }
 
 .hero-note { position: absolute; z-index: 4; left: calc(50% - 406px); top: 379px; width: 344px; color: var(--blue); font-family: var(--hand); font-size: 24px; line-height: .95; transform: rotate(-9.3deg); pointer-events: none; }
 .note-arrow { position: absolute; z-index: 4; left: calc(50% - 197px); top: 498px; color: var(--blue); pointer-events: none; }
-.note-arrow-phone, .note-arrow-tablet { display: none; animation: fadeIn .8s var(--ease) 1.5s both; }
+.note-arrow-phone, .note-arrow-tablet, .note-arrow-tablet-uk, .note-arrow-phone-uk { display: none; animation: fadeIn .8s var(--ease) 1.5s both; }
 @keyframes fadeIn { from { opacity: 0; } }
+/* Ukrainian pages: the longer note and its arrow sit where the "UA · Home — desktop" frame puts them. */
+html[lang="uk"] .hero-note { left: calc(50% - 428px); top: 358px; }
+html[lang="uk"] .note-arrow { left: calc(50% - 192px); top: 454px; }
 .note-arrow .draw { stroke-dasharray: 160; stroke-dashoffset: 160; animation: draw 1s var(--ease) 1.5s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .bubble { position: absolute; z-index: 5; left: 57.6%; top: 52%; padding: 10px 20px; border-radius: 18px; font-weight: 700; font-size: 24px; letter-spacing: -.02em; transform-origin: 0 100%; animation: wave 3.4s ease-in-out infinite; }
@@ -423,6 +426,9 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .hero-note { left: calc(50% - 307px); top: 261px; font-size: 22px; width: 320px; }
   .note-arrow { display: none; }
   .note-arrow-tablet { display: block; left: calc(50% - 69px); top: 280px; }
+  html[lang="uk"] .hero-note { left: calc(50% - 310px); top: 261px; } /* "UA · Home — tablet" */
+  html[lang="uk"] .note-arrow-tablet { display: none; }
+  html[lang="uk"] .note-arrow-tablet-uk { display: block; left: calc(50% + 11px); top: 285px; }
 }
 @media (max-width: 760px) {
   :root { --m: 16px; }
@@ -493,7 +499,10 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .figure { left: -2px; top: calc(373px + var(--shift, 0px)); width: 97.9%; height: 413px; aspect-ratio: auto; pointer-events: none; } /* phone: the photo stays put */
   .hero-note { left: 35px; top: calc(262px + var(--shift, 0px)); width: 300px; font-size: 21px; }
   .note-arrow, .note-arrow-tablet { display: none; }
-  .note-arrow-phone { display: block; left: 248px; top: calc(317px + var(--shift, 0px)); } /* the phone frame's own arrow, curving down */
+  .note-arrow-phone { display: block; left: 248px; top: calc(317px + var(--shift, 0px)); }
+  html[lang="uk"] .hero-note { left: 32px; top: calc(263px + var(--shift, 0px)); } /* "UA · Home — phone", moved with the collage */
+  html[lang="uk"] .note-arrow-phone, html[lang="uk"] .note-arrow-tablet-uk { display: none; }
+  html[lang="uk"] .note-arrow-phone-uk { display: block; left: 256px; top: calc(336px + var(--shift, 0px)); } /* the phone frame's own arrow, curving down */
   .gravity { display: none; } /* removed from the phone frame */
   .bubble { left: 52%; top: 470px; font-size: 18px; }
   .drag-hint { display: none; }
