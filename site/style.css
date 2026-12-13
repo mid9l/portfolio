@@ -485,7 +485,9 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .hero-title { padding-top: 96px; font-size: 32px; line-height: .94; } /* 32px lines, as in Figma */
   .hero-sub { margin-top: 18px; font-size: 16px; padding: 0 16px; }
   /* Phone collage: three bands of works around the figure, sized to the screen width. */
-  html[lang="uk"] { --shift: 64px; } /* the Ukrainian headline wraps to four lines */
+  /* Ukrainian headline as in the "UA · Home — phone" frame: 26px, one line per half, so the collage needs no shift. */
+  html[lang="uk"] .hero-title { padding-top: 99px; font-size: 26px; }
+  html[lang="uk"] .hero-sub { margin-top: 9px; line-height: 21px; }
   .float { left: var(--mx, 5%); top: calc(var(--my, var(--y)) + var(--shift, 0px)); width: var(--mw, 26%); }
   /* Phone: the works can't be dragged here, the page scrolls through them. */
   .float, :is(.float:has([data-edit-img="float1"]), .float:has([data-edit-img="float6"]), .float:has([data-edit-img="float7"]), .float:has([data-edit-img="float3"]), .float:has([data-edit-img="float5"])) { pointer-events: none; touch-action: auto; z-index: 3; }
@@ -535,6 +537,7 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
 }
 /* Narrow phones (360px): the wider Figma nav would push UA/EN off screen. */
 @media (max-width: 374px) {
+  html[lang="uk"] .hero-title { font-size: 24px; } /* keeps each half on one line on 360px phones */
   .nav { margin-right: 0; }
   .nav a { padding: 6px 8px; }
 }
