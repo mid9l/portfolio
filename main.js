@@ -148,7 +148,10 @@
   applyFilter('all');
 
   /* ---------- zero-gravity hero ---------- */
-  const hero = $('.hero'), floats = $$('.float'), figure = $('#figure'), head = $('.fig-head');
+  const hero = $('.hero'), floats = $$('.float'), figure = $('#figure');
+  // Tilt can differ per layout (CSS --rot, e.g. the tablet Black Friday card); otherwise data-r.
+  const rotOf = el => { const v = getComputedStyle(el).getPropertyValue('--rot').trim(); return v ? +v : +el.dataset.r || 0; };
+  const phone = () => matchMedia('(max-width: 760px)').matches; // no dragging on phones
   const gravityBtn = $('#gravity'), gravityLabel = $('#gravityLabel');
   // The switch names what a click does: in zero gravity it offers "High gravity", and back.
   const labelGravity = () => { gravityLabel.textContent = t(zeroG ? 'gravity.on' : 'gravity.off'); };
@@ -156,11 +159,12 @@
 
   const bodies = floats.map((el, i) => {
     el.style.setProperty('--n', i);
-    return { el, x: 0, y: 0, vx: 0, vy: 0, r: +el.dataset.r || 0, depth: +el.dataset.depth || 1, phase: Math.random() * Math.PI * 2, drag: null, b: {} };
+    return { el, x: 0, y: 0, vx: 0, vy: 0, r: rotOf(el), depth: +el.dataset.depth || 1, phase: Math.random() * Math.PI * 2, drag: null, b: {} };
   });
   function measure() {
     const W = hero.clientWidth, H = hero.clientHeight;
     bodies.forEach(s => {
+      s.r = rotOf(s.el);
       const { offsetLeft: l, offsetTop: t, offsetWidth: w, offsetHeight: h } = s.el;
       s.b = { minX: -l, maxX: W - l - w, minY: -t + 70, maxY: H - t - h };
     });
@@ -177,6 +181,7 @@
 
   bodies.forEach(s => {
     s.el.addEventListener('pointerdown', e => {
+      if (phone()) return;
       e.preventDefault();
       s.el.setPointerCapture(e.pointerId);
       s.drag = { sx: e.clientX - s.x, sy: e.clientY - s.y, lx: e.clientX, ly: e.clientY };
@@ -247,13 +252,12 @@
         s.el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) rotate(${tilt}deg)`;
       });
       figure.style.transform = `translate3d(${mx * 14}px, ${my * 8}px, 0)`;
-      head.style.transform = `rotate(${mx * 8}deg)`;
     }
 
     requestAnimationFrame(frame);
   }
   if (!reduced) requestAnimationFrame(frame);
-  else floats.forEach(el => { el.style.transform = `rotate(${el.dataset.r}deg)`; });
+  else floats.forEach(el => { el.style.transform = `rotate(${rotOf(el)}deg)`; });
 
   /* ---------- scroll reveal + counters ---------- */
   const revObs = new IntersectionObserver(entries => entries.forEach(en => {
