@@ -124,6 +124,8 @@ def apply(fields):
 
     open(INDEX, 'w', encoding='utf-8').write(s)
     mirror_footer(s)
+    import build_pages  # the /uk/ homepage and the case pages follow the homepage
+    build_pages.build()
     print('changed:', ', '.join(changed) if changed else 'nothing')
 
 

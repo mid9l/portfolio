@@ -82,6 +82,8 @@ def write_works(cases):
     open(os.path.join(SITE, 'works.js'), 'w', encoding='utf-8').write(js)
     unused = sorted(f[:-5] for f in os.listdir(WORK) if f.endswith('.webp') and f[:-5] not in used)
     print(f'works.js written: {len(cases)} cases, {len(used)} images in use')
+    import build_pages  # case pages, /uk/ pages, sitemap
+    build_pages.build()
     if unused:
         print('not used on the site (safe to delete):', ', '.join(unused))
 
