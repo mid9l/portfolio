@@ -18,7 +18,7 @@ from datetime import date
 
 from PIL import Image
 
-BASE = 'https://mid9l.github.io/portfolio/'
+BASE = 'https://vladyevmenenko.com/'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
 WORK = os.path.join(SITE, 'assets', 'work')
