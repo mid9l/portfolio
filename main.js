@@ -4,6 +4,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const prefs = window.prefs || { t: k => k, lang: 'en', apply() {}, pick: (o, f) => o[f] };
   const t = k => prefs.t(k);
+  const A = document.documentElement.dataset.root || ''; // "../" on the /ua/ pages
   if (prefs.lang === 'uk') prefs.apply(); // translate before the headline is split into words
 
   /* ---------- toast ---------- */
@@ -86,7 +87,7 @@
     const li = document.createElement('li');
     li.className = 'row';
     li.innerHTML = `
-      <a class="row-head" href="case.html?p=${c.slug}">
+      <a class="row-head" href="${c.slug}.html">
         <span class="row-year ui">${c.year}</span>
         <span class="row-title"></span>
         <span class="row-meta ui">${c.soon ? `<span class="soon-pill" data-i18n="soon">${t('soon')}</span>` : ''}<span class="muted row-label"></span><span class="row-arrow" aria-hidden="true">→</span></span>
@@ -123,7 +124,7 @@
     if (!cs.c.imgs.length) return;
     cs.head.addEventListener('mouseenter', e => {
       if (matchMedia('(hover: none)').matches) return;
-      pImg.src = `assets/work/${cs.c.imgs[0]}.webp`;
+      pImg.src = `${A}assets/work/${cs.c.imgs[0]}.webp`;
       if (!previewOn) { px = tx = e.clientX; py = ty = e.clientY; }
       previewOn = true; preview.classList.add('is-on');
       if (!pRaf && !reduced) pRaf = requestAnimationFrame(movePreview);

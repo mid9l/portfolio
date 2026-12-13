@@ -5,6 +5,7 @@
   const CASES = window.CASES || [], SIZES = window.IMG_SIZES || {};
   const prefs = window.prefs || { t: k => k, lang: 'en', apply() {}, pick: (o, f) => o[f], creatives: n => `${n} creatives` };
   const pick = (o, f) => prefs.pick(o, f);
+  const A = document.documentElement.dataset.root || ''; // "../" on the /ua/ pages
   const t = k => prefs.t(k);
 
   // Older Safari (< 15.4) has no <dialog>: open and close the sheet and the viewer by attribute.
@@ -46,17 +47,19 @@
   }));
 
   /* ---------- which case ---------- */
-  const slug = new URLSearchParams(location.search).get('p');
+  // Each case has its own page (<slug>.html, built by tools/build_pages.py); old case.html?p=… links move there.
+  const slug = document.body.dataset.slug || new URLSearchParams(location.search).get('p');
+  if (!document.body.dataset.slug && CASES.some(x => x.slug === slug)) { location.replace(`${slug}.html${location.hash}`); return; }
   let idx = CASES.findIndex(c => c.slug === slug);
   if (idx < 0) idx = 0;
   const c = CASES[idx];
   const next = CASES[(idx + 1) % CASES.length];
 
   $('#caseYear').textContent = c.year;
-  $('#caseNext').href = `case.html?p=${next.slug}`;
+  $('#caseNext').href = `${next.slug}.html`;
   // Everything that has a Ukrainian version; runs again when the language changes.
   function caseTexts() {
-    document.title = `${pick(c, 'title')} — Vladyslav Yevmenenko`;
+    if (!document.body.dataset.slug) document.title = `${pick(c, 'title')} — Vladyslav Yevmenenko`; // static pages keep their SEO title
     $('#caseTitle').textContent = pick(c, 'title');
     $('#caseLabel').textContent = pick(c, 'label');
     $('#caseDesc').textContent = pick(c, 'desc');
@@ -73,7 +76,7 @@
   const fig = (n, list, i, label, outlined) => {
     const [w, h] = SIZES[n] || [1200, 1200];
     return `<button type="button" class="g-item${outlined ? ' is-outlined' : ''}" style="--r:${ratio(n).toFixed(3)}" data-list="${list}" data-k="${i}" aria-label="${t('open.image')} ${i + 1}">
-      <img src="assets/work/${n}.webp" width="${w}" height="${h}" alt="${esc(label)}, ${t('image')} ${i + 1}" loading="${list === 'case' && i < 2 ? 'eager' : 'lazy'}" decoding="async"></button>`;
+      <img src="${A}assets/work/${n}.webp" width="${w}" height="${h}" alt="${esc(label)}, ${t('image')} ${i + 1}" loading="${list === 'case' && i < 2 ? 'eager' : 'lazy'}" decoding="async"></button>`;
   };
   // look (ad series only): creative -> [share of the column width, outlined], as laid out in Figma.
   const rowHtml = (it, list, label, counter, look) => {
@@ -93,7 +96,7 @@
   const card = s => {
     const pics = s.imgs.slice(0, 3);
     return `<button type="button" class="s-card" data-series="${s.id}">
-      <span class="s-stack" aria-hidden="true">${pics.map((n, i) => `<img src="assets/work/${n}.webp" alt="" loading="lazy" style="--i:${i};--n:${pics.length}">`).join('')}</span>
+      <span class="s-stack" aria-hidden="true">${pics.map((n, i) => `<img src="${A}assets/work/${n}.webp" alt="" loading="lazy" style="--i:${i};--n:${pics.length}">`).join('')}</span>
       <span class="s-info">
         <span class="ui muted s-kind"></span>
         <span class="s-title"></span>
@@ -171,7 +174,7 @@
   const lb = $('#lightbox'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
   let list = [], label = '', k = 0;
   function show() {
-    lbImg.src = `assets/work/${list[k]}.webp`;
+    lbImg.src = `${A}assets/work/${list[k]}.webp`;
     lbImg.alt = `${label}, ${t('image')} ${k + 1}`;
     lbCap.textContent = `${label} · ${k + 1} / ${list.length}`;
   }

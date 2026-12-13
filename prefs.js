@@ -49,12 +49,16 @@
     'f.ads': 'Ad material', 'f.branding': 'Branding', 'f.social': 'Social media', 'f.merch': 'Merch & packaging', 'f.photobook': 'Book', 'f.posters': 'Posters'
   };
 
-  // English is the primary language: every new visit starts in EN. A switch to UA holds while the tab is open
-  // (sessionStorage), so moving between pages keeps it, but it is not remembered for the next visit.
-  const sess = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-                 set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
-  try { localStorage.removeItem('lang'); } catch (e) {} // forget the old permanent choice
-  let lang = sess.get('lang') === 'uk' ? 'uk' : 'en';
+  // English pages live at the site root, Ukrainian ones in /ua/ (built by tools/build_pages.py, lang="uk").
+  // The UA / EN switch opens the same page in the other language.
+  try { localStorage.removeItem('lang'); sessionStorage.removeItem('lang'); } catch (e) {} // old in-page switching
+  let lang = root.lang === 'uk' ? 'uk' : 'en';
+  const otherPage = l => {
+    const path = location.pathname;
+    if (l === 'uk' && lang !== 'uk') return path.replace(/\/([^/]*)$/, '/ua/$1');
+    if (l === 'en' && lang === 'uk') return path.replace(/\/ua\/([^/]*)$/, '/$1');
+    return null;
+  };
   // No ?? here: older tablet browsers (Chrome < 80) stop on it and the whole page stays empty.
   const first = (...v) => v.find(x => x !== undefined);
   const t = key => first(lang === 'uk' ? UA[key] : EN[key], EN[key], key);
@@ -86,7 +90,7 @@
 
   window.prefs = {
     t, pick, creatives, apply, get lang() { return lang; },
-    setLang(l) { lang = l; sess.set('lang', l); apply(); }
+    setLang(l) { const url = otherPage(l); if (url) location.href = url + location.search + location.hash; }
   };
 
   // Taps and clicks hide the focus ring (phones drew it as a blue circle on the pill buttons); Tab brings it back.
