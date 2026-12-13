@@ -490,7 +490,7 @@ html:not(.js) .glow span { color: var(--white); text-shadow: 0 0 22px rgba(255,2
   .figure { left: -2px; top: calc(373px + var(--shift, 0px)); width: 97.9%; height: 413px; aspect-ratio: auto; pointer-events: none; } /* phone: the photo stays put */
   .hero-note { left: 35px; top: calc(262px + var(--shift, 0px)); width: 300px; font-size: 21px; }
   .note-arrow, .note-arrow-tablet { display: none; }
-  .note-arrow-phone { display: block; left: 228px; top: calc(372px + var(--shift, 0px)); } /* the phone frame's own arrow, curving down */
+  .note-arrow-phone { display: block; left: 248px; top: calc(317px + var(--shift, 0px)); } /* the phone frame's own arrow, curving down */
   .gravity { display: none; } /* removed from the phone frame */
   .bubble { left: 52%; top: 470px; font-size: 18px; }
   .drag-hint { display: none; }
