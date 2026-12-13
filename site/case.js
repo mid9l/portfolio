@@ -5,7 +5,7 @@
   const CASES = window.CASES || [], SIZES = window.IMG_SIZES || {};
   const prefs = window.prefs || { t: k => k, lang: 'en', apply() {}, pick: (o, f) => o[f], creatives: n => `${n} creatives` };
   const pick = (o, f) => prefs.pick(o, f);
-  const A = document.documentElement.dataset.root || ''; // "../" on the /uk/ pages
+  const A = document.documentElement.dataset.root || ''; // "../" on the /ua/ pages
   const t = k => prefs.t(k);
 
   // Older Safari (< 15.4) has no <dialog>: open and close the sheet and the viewer by attribute.

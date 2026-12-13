@@ -2,8 +2,8 @@
 
     python tools/build_pages.py
 
-Writes, for every case, site/<slug>.html and its Ukrainian twin site/uk/<slug>.html (texts from the case's
-"ua" fields and the UA dictionary in prefs.js), plus site/uk/index.html from the homepage. Each page: a copy of site/case.html with its own <title>, meta description,
+Writes, for every case, site/<slug>.html and its Ukrainian twin site/ua/<slug>.html (texts from the case's
+"ua" fields and the UA dictionary in prefs.js), plus site/ua/index.html from the homepage. Each page: a copy of site/case.html with its own <title>, meta description,
 canonical, Open Graph / Twitter preview, JSON-LD and the case texts already in the HTML (case.js still runs
 the gallery). Also writes site/sitemap.xml, the 1200×630 preview images in site/assets/og/, and on the
 homepage the case count and the width/height of every picture. sync_from_figma.py runs this after works.js.
@@ -103,7 +103,7 @@ def fill(page, el_id, text):
     return re.sub(rf'(<[^>]+id="{el_id}"[^>]*>)[^<]*(</)', lambda m: m.group(1) + html.escape(text, quote=False) + m.group(2), page, count=1)
 
 
-UK = BASE + 'uk/'  # folder of the Ukrainian pages
+UK = BASE + 'ua/'  # folder of the Ukrainian pages: /ua/ (the language code inside stays "uk")
 NAME_UK = 'Владислав Євмененко'
 HOME = {
     'en': ('Vladyslav Yevmenenko — Graphic Designer: Branding, Posters & Ads',
@@ -111,7 +111,7 @@ HOME = {
     'uk': ('Владислав Євмененко — графічний дизайнер: брендинг, постери та реклама',
            'Графічний дизайнер з України: айдентика, постери, дизайн для соцмереж і реклами в Meta та Google, на яку клікають. Дивіться вибрані роботи та пишіть.'),
 }
-# Site files that /uk/ pages reach one folder up.
+# Site files that /ua/ pages reach one folder up.
 RESOURCE = re.compile(r'((?:src|href)=")((?:assets/|style\.css|prefs\.js|header\.js|works\.js|main\.js|case\.js|footer\.js|favicon\.)[^"]*")')
 I18N = re.compile(r'  <!-- i18n:start -->.*?  <!-- i18n:end -->\n', re.S)
 
@@ -136,7 +136,7 @@ def put_alternates(page, en, uk):
 
 
 def to_uk(page, UA):
-    """English page -> its Ukrainian twin in /uk/: lang, paths one level up, every translatable text in Ukrainian."""
+    """English page -> its Ukrainian twin in /ua/: lang, paths one level up, every translatable text in Ukrainian."""
     page = page.replace('<html lang="en">', '<html lang="uk" data-root="../">', 1)
     page = RESOURCE.sub(r'\1../\2', page)
     page = page.replace('data-lang="uk" aria-pressed="false"', 'data-lang="uk" aria-pressed="true"').replace('data-lang="en" aria-pressed="true"', 'data-lang="en" aria-pressed="false"')
@@ -169,8 +169,8 @@ def build():
     template = I18N.sub('', GENERATED.sub('', open(os.path.join(SITE, 'case.html'), encoding='utf-8').read()))
     home_og = 'assets/og/home.jpg'
     person = {'@id': BASE + '#person'}
-    os.makedirs(os.path.join(SITE, 'uk'), exist_ok=True)
-    for folder in (SITE, os.path.join(SITE, 'uk')):  # pages of renamed or removed cases
+    os.makedirs(os.path.join(SITE, 'ua'), exist_ok=True)
+    for folder in (SITE, os.path.join(SITE, 'ua')):  # pages of renamed or removed cases
         for f in os.listdir(folder):
             fp = os.path.join(folder, f)
             if f.endswith('.html') and f not in ('index.html', 'case.html') and '<!-- seo:start -->' in open(fp, encoding='utf-8').read():
@@ -205,7 +205,7 @@ def build():
             p = p.replace('id="caseNext" href="#"', f'id="caseNext" href="{slug(nxt["title"])}.html"', 1)
             if lang == 'uk':
                 p = to_uk(p, UA).replace('<meta property="og:type"', '<meta property="og:locale" content="uk_UA">\n  <meta property="og:type"', 1)
-                open(os.path.join(SITE, 'uk', s + '.html'), 'w', encoding='utf-8').write(p)
+                open(os.path.join(SITE, 'ua', s + '.html'), 'w', encoding='utf-8').write(p)
             else:
                 p = p.replace('<meta property="og:type"', '<meta property="og:locale" content="en_US">\n  <meta property="og:type"', 1)
                 open(os.path.join(SITE, s + '.html'), 'w', encoding='utf-8').write(p)
@@ -230,7 +230,7 @@ def build():
     open(ip, 'w', encoding='utf-8').write(idx)
     # its Ukrainian twin
     uk_idx = set_meta(to_uk(idx, UA), *HOME['uk'], UK, 'uk')
-    open(os.path.join(SITE, 'uk', 'index.html'), 'w', encoding='utf-8').write(uk_idx)
+    open(os.path.join(SITE, 'ua', 'index.html'), 'w', encoding='utf-8').write(uk_idx)
 
     today = date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
